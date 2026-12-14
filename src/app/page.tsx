@@ -40,6 +40,11 @@ const FEATURES = [
     text: "Nach dem Fest siehst du, wer was geschenkt hat, und hakst Dankeskarten ab. Erhaltenes wandert automatisch in „hat schon“.",
   },
   {
+    icon: "check",
+    title: "Zu- und Absagen an einem Ort",
+    text: "Gäste sagen über denselben Link zu oder ab – mit Anzahl der Kinder. Du siehst sofort, wer kommt und wer sich noch nicht gemeldet hat, und erinnerst per WhatsApp mit einem Tipp.",
+  },
+  {
     icon: "calendar",
     title: "Ein Profil, alle Anlässe",
     text: "Geburtstag, Ostern, Weihnachten, Einschulung: mehrere Listen pro Kind. Offene Wünsche übernimmst du mit einem Klick in die nächste Liste.",
@@ -59,8 +64,8 @@ export default async function Home() {
           Alle Wünsche. Alle Feste. <span className="g">Kopf frei.</span>
         </h1>
         <p className="muted max-w-2xl text-lg">
-          Wishboxx merkt sich, was sich deine Kinder wünschen, schlägt Passendes vor, teilt die Liste mit allen Gästen und
-          erinnert sie ans Kaufen – damit du nicht an alles denken musst.
+          Wishboxx merkt sich, was sich deine Kinder wünschen, schlägt Passendes vor, sammelt Zu- und Absagen zur Feier und
+          erinnert die Gäste ans Kaufen – damit du nicht an alles denken musst.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/start" className="btn text-lg">Erste Boxx packen – in 60 Sekunden</Link>
@@ -69,13 +74,14 @@ export default async function Home() {
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
           <span className="inline-flex items-center gap-2"><span className="dot" />ohne Konto starten</span>
           <span className="inline-flex items-center gap-2"><span className="dot" />Gäste brauchen keine App</span>
+          <span className="inline-flex items-center gap-2"><span className="dot" />Zu- und Absagen im Blick</span>
           <span className="inline-flex items-center gap-2"><span className="dot" />nie wieder doppelte Geschenke</span>
         </div>
       </section>
 
       <section className="space-y-6">
         <h2 className="text-center text-3xl">Du denkst an alles. <span className="g">Wishboxx denkt mit.</span></h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <div key={f.title} className="card space-y-2">
               <IconBubble name={f.icon} />
