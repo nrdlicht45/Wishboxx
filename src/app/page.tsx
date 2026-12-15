@@ -8,7 +8,8 @@ const CHECKS = [
   "Merkt sich, was sich deine Kinder wünschen",
   "Schlägt Passendes vor",
   "Sammelt Zu- und Absagen zur Feier",
-  "Erinnert die Gäste ans Kaufen",
+  "Erinnert die Gäste",
+  "Meldet dir aktiv, was sich tut",
 ];
 
 const FEATURES = [
