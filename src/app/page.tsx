@@ -3,6 +3,14 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { Icon, IconBubble } from "@/components/Icon";
 
+/** Was Wishboxx abnimmt – als Checkliste im Hero. */
+const CHECKS = [
+  "Merkt sich, was sich deine Kinder wünschen",
+  "Schlägt Passendes vor",
+  "Sammelt Zu- und Absagen zur Feier",
+  "Erinnert die Gäste ans Kaufen",
+];
+
 const FEATURES = [
   {
     icon: "gift",
@@ -63,10 +71,19 @@ export default async function Home() {
         <h1 className="max-w-3xl text-4xl leading-tight sm:text-6xl">
           Alle Wünsche. Alle Feste. <span className="g">Kopf frei.</span>
         </h1>
-        <p className="muted max-w-2xl text-lg">
-          Wishboxx merkt sich, was sich deine Kinder wünschen, schlägt Passendes vor, sammelt Zu- und Absagen zur Feier und
-          erinnert die Gäste ans Kaufen – damit du nicht an alles denken musst.
-        </p>
+        <ul className="card w-full max-w-md space-y-3 text-left" aria-label="Was Wishboxx für dich erledigt">
+          {CHECKS.map((c) => (
+            <li key={c} className="flex items-center gap-3 text-base font-medium sm:text-lg">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white" style={{ background: "var(--grad)" }}>
+                <Icon name="check" size={16} />
+              </span>
+              {c}
+            </li>
+          ))}
+          <li className="display border-t pt-3 text-center text-lg" style={{ borderColor: "var(--line)" }}>
+            … damit du nicht an <span className="g">alles</span> denken musst.
+          </li>
+        </ul>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/start" className="btn text-lg">Erste Boxx packen – in 60 Sekunden</Link>
           <Link href="/login" className="btn-ghost text-lg">Anmelden</Link>
