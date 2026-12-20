@@ -175,3 +175,14 @@ test("Boxx schließt 3 Tage nach dem Fest für Gäste", () => {
   assert.equal(isClosedForGuests(null, now), false);
   assert.equal(closingDate("2026-12-30"), "2027-01-02");
 });
+
+import { aiModel, fallbackParams, DEFAULT_MODEL } from "../src/lib/ai.ts";
+test("KI-Standardmodell ist Haiku 5.5, ohne Ausweich-Parameter", () => {
+  const prev = process.env.AI_MODEL;
+  delete process.env.AI_MODEL;
+  assert.equal(aiModel(), "claude-haiku-5-5");
+  assert.equal(DEFAULT_MODEL, "claude-haiku-5-5");
+  assert.deepEqual(fallbackParams("claude-haiku-5-5"), {});
+  assert.equal(fallbackParams("claude-sonnet-5-5").fallbacks, "default");
+  if (prev !== undefined) process.env.AI_MODEL = prev;
+});

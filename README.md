@@ -107,6 +107,8 @@ npm run dev                  # http://localhost:3000
   direkt an; zum Testen eines Produktions-Builds ohne Mailversand `SHOW_LOGIN_LINKS=1` setzen (nie live!).
 - Unter **/admin** die Partner-ID beim Amazon-Partner eintragen und „aktiv“ setzen.
 - Ohne `ANTHROPIC_API_KEY` liefert ein eingebauter Katalog regelbasierte Vorschläge.
+- KI-Modell: standardmäßig **Claude Haiku 5.5** (sehr günstig, grob unter 0,5 Cent pro Boxx). Über `AI_MODEL` änderbar,
+  z.B. `claude-sonnet-5-5`. Tipp: in der Anthropic Console ein monatliches Ausgabenlimit setzen.
 
 ```bash
 npm test        # Unit-Tests (Affiliate-Engine, Metadaten, Katalog)

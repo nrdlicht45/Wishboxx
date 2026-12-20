@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
+import { aiModel, fallbackParams } from "./ai";
 
 /** Ergebnis der Produkterkennung aus einem Foto. */
 const ProductSchema = z.object({
@@ -33,11 +34,11 @@ export async function recognizeProduct(
   }
   try {
     const client = new Anthropic();
+    const model = aiModel();
     const response = await client.beta.messages.parse({
-      model: process.env.AI_MODEL || "claude-opus-5-5",
+      model,
       max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      ...fallbackParams(model),
       output_config: { effort: "low", format: zodOutputFormat(ProductSchema) },
       system: SYSTEM,
       messages: [
