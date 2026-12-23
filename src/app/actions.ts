@@ -45,6 +45,7 @@ import { mailConfigured, sendMail } from "@/lib/mailer";
 import { pushToUser } from "@/lib/push";
 import { moveOpenToMemo } from "@/lib/lifecycle";
 import { recognizeProduct, type RecognizedProduct } from "@/lib/vision";
+import { deleteAccount } from "@/lib/account";
 import { MAX_UPLOAD_BYTES, saveUpload, sniffImage, UPLOAD_PATH_RE } from "@/lib/uploads";
 import { appUrl, dateDe } from "@/lib/format";
 import { getReservationByToken } from "@/lib/repo";
@@ -115,6 +116,15 @@ function safeNext(fd: FormData): string {
 export async function logout() {
   await destroySession();
   redirect("/");
+}
+
+/** Konto samt allen Daten löschen. Das Admin-Konto ist ausgenommen, sonst wäre der Betreiber ausgesperrt. */
+export async function deleteMyAccount(fd: FormData) {
+  const user = await requireUser();
+  if (user.is_admin || !fd.get("sure")) redirect("/konto/loeschen");
+  await destroySession();
+  deleteAccount(user.id);
+  redirect("/konto/geloescht");
 }
 
 // ---------------- Beschenkte ----------------

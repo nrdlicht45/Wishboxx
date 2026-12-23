@@ -26,3 +26,24 @@ export function saveUpload(buf: Buffer, ext: string): string {
   fs.writeFileSync(path.join(uploadDir(), name), buf);
   return `/uploads/${name}`;
 }
+
+/**
+ * Fotos löschen, die zu keinem Wunsch mehr gehören. Läuft täglich und nach „Konto löschen“.
+ * `graceMs`: frisch hochgeladene Fotos behalten, deren Wunsch vielleicht gerade erst angelegt wird.
+ */
+export function cleanupUploads(inUse: Set<string>, graceMs = 864e5): number {
+  const dir = uploadDir();
+  let removed = 0;
+  for (const f of fs.readdirSync(dir)) {
+    const file = path.join(dir, f);
+    if (!UPLOAD_PATH_RE.test(`/uploads/${f}`) || inUse.has(`/uploads/${f}`)) continue;
+    if (Date.now() - fs.statSync(file).mtimeMs < graceMs) continue;
+    fs.unlinkSync(file);
+    removed++;
+  }
+  return removed;
+}
+
+export function deleteUploads(urls: string[]) {
+  for (const u of urls) if (UPLOAD_PATH_RE.test(u)) fs.rmSync(path.join(uploadDir(), path.basename(u)), { force: true });
+}

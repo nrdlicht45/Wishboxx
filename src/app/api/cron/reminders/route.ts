@@ -5,6 +5,7 @@ import { appUrl, dateDe } from "@/lib/format";
 import { pushToUser, hasPush } from "@/lib/push";
 import { ownerSummary } from "@/lib/summary";
 import { afterEventJob } from "@/lib/lifecycle";
+import { removeOrphanPhotos } from "@/lib/account";
 import { purgeUnconfirmed } from "@/lib/waitlist";
 
 /** Erinnerung an die Boxx-Inhaberin: 14, 7 und 2 Tage vor dem Fest. */
@@ -154,5 +155,5 @@ export async function GET(req: Request) {
   const rsvps = await remindRsvps();
   const owners = await remindOwners();
   const after = await afterEventJob();
-  return Response.json({ checked: rows.length, sent, rsvps, owners, after, waitlistPurged: purgeUnconfirmed() });
+  return Response.json({ checked: rows.length, sent, rsvps, owners, after, waitlistPurged: purgeUnconfirmed(), photosRemoved: removeOrphanPhotos() });
 }

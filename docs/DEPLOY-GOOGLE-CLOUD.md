@@ -1,5 +1,8 @@
 # Wishboxx kostenlos auf Google Cloud betreiben
 
+> **Nur zum Ausprobieren:** Der Gratis-Server steht in den USA, die Datenschutz-Vorlage der App setzt aber einen Server in
+> Deutschland voraus. Für echte Familien: [DEPLOY-DEUTSCHLAND.md](DEPLOY-DEUTSCHLAND.md).
+
 Du brauchst etwa 30 Minuten und einmalig deine Kreditkarte (zur Identitätsprüfung bei Google).
 Am Ende läuft Wishboxx unter einer eigenen HTTPS-Adresse, aktualisiert sich nach jedem GitHub-Push
 selbst, macht täglich ein Backup und verschickt Erinnerungen.

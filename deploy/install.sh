@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wishboxx – Installation auf einem frischen Debian/Ubuntu-Server (z.B. Google Cloud e2-micro).
+# Wishboxx – Installation auf einem frischen Debian/Ubuntu-Server (VPS in Deutschland, siehe docs/DEPLOY-DEUTSCHLAND.md).
 # Aufruf auf dem Server:  sudo bash install.sh
 # Kann gefahrlos erneut ausgeführt werden (z.B. um Einstellungen zu ändern).
 set -euo pipefail
@@ -23,7 +23,7 @@ timedatectl set-timezone Europe/Berlin || true
 if ! swapon --show | grep -q .; then
   fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile
   echo "/swapfile none swap sw 0 0" >> /etc/fstab
-  echo "2 GB Swap angelegt (wichtig bei 1 GB RAM)."
+  echo "2 GB Swap angelegt (wichtig bei wenig RAM)."
 fi
 
 echo "== 2/6 Docker =="
@@ -32,6 +32,9 @@ if ! command -v docker >/dev/null; then
   curl -fsSL https://get.docker.com | sh
 fi
 systemctl enable --now docker >/dev/null
+# Sicherheitsupdates des Systems automatisch einspielen
+apt-get install -y -qq unattended-upgrades cron curl openssl >/dev/null
+printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
 
 echo "== 3/6 Einstellungen =="
 ask DOMAIN "Domain der App (z.B. wishboxx.duckdns.org)" ""
@@ -51,19 +54,20 @@ CRON_SECRET="${CRON_SECRET:-$(openssl rand -hex 24)}"
 mkdir -p "$APP_DIR/data"
 chown 1000:1000 "$APP_DIR/data"   # Benutzer "node" im Container
 umask 077
+# In einfachen Anführungszeichen, damit Leerzeichen und <> (MAIL_FROM) beim erneuten Einlesen heil bleiben
 cat > "$APP_DIR/.env" <<EOF
-DOMAIN=${DOMAIN}
-APP_URL=https://${DOMAIN}
-ADMIN_EMAIL=${ADMIN_EMAIL}
-ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
-AI_MODEL=${AI_MODEL:-claude-haiku-5-5}
-SMTP_HOST=${SMTP_HOST}
-SMTP_PORT=${SMTP_PORT:-587}
-SMTP_USER=${SMTP_USER:-}
-SMTP_PASS=${SMTP_PASS:-}
-MAIL_FROM=${MAIL_FROM:-}
-CRON_SECRET=${CRON_SECRET}
-WISHBOXX_IMAGE=${WISHBOXX_IMAGE}
+DOMAIN='${DOMAIN}'
+APP_URL='https://${DOMAIN}'
+ADMIN_EMAIL='${ADMIN_EMAIL}'
+ANTHROPIC_API_KEY='${ANTHROPIC_API_KEY}'
+AI_MODEL='${AI_MODEL:-claude-haiku-5-5}'
+SMTP_HOST='${SMTP_HOST}'
+SMTP_PORT='${SMTP_PORT:-587}'
+SMTP_USER='${SMTP_USER:-}'
+SMTP_PASS='${SMTP_PASS:-}'
+MAIL_FROM='${MAIL_FROM:-}'
+CRON_SECRET='${CRON_SECRET}'
+WISHBOXX_IMAGE='${WISHBOXX_IMAGE}'
 TZ=Europe/Berlin
 EOF
 umask 022

@@ -9,6 +9,8 @@ export interface Operator {
   email: string;
   phone: string;
   vat: string;
+  /** Server-Anbieter mit Ort, z.B. „netcup GmbH, Karlsruhe“ – Server muss in Deutschland stehen */
+  host: string;
 }
 export interface Section {
   title: string;
@@ -21,6 +23,7 @@ export const OPERATOR_FIELDS: { key: keyof Operator; label: string; required: bo
   { key: "city", label: "PLZ und Ort", required: true },
   { key: "email", label: "E-Mail für Anfragen", required: true },
   { key: "phone", label: "Telefon (empfohlen)", required: false },
+  { key: "host", label: "Server-Anbieter (Firma und Ort)", required: true, hint: "Der Server muss in Deutschland stehen" },
   { key: "vat", label: "USt-IdNr. (nur falls vorhanden)", required: false },
 ];
 
@@ -44,7 +47,7 @@ export function datenschutz(o: Operator): Section[] {
     { title: "Wer verantwortlich ist", text: `${address(o)}\nE-Mail: ${o.email}` },
     {
       title: "Hosting",
-      text: "Wishboxx läuft auf einem Server von Google Cloud (Google Cloud EMEA Limited, Dublin, Irland). Beim Aufruf werden technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite verarbeitet, damit die Seite ausgeliefert werden kann und sicher bleibt. Der Server steht in den USA. Grundlage für die Übermittlung sind das EU-US Data Privacy Framework und die Standardvertragsklauseln der EU-Kommission.\nRechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (sicherer und zuverlässiger Betrieb).",
+      text: `Wishboxx läuft auf einem Server in Deutschland. Anbieter ist ${o.host}, der die Daten in unserem Auftrag verarbeitet. Beim Aufruf werden technisch notwendige Daten wie IP-Adresse, Zeitpunkt und aufgerufene Seite verarbeitet, damit die Seite ausgeliefert werden kann und sicher bleibt.\nRechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (sicherer und zuverlässiger Betrieb).`,
     },
     {
       title: "Warteliste",
@@ -52,7 +55,7 @@ export function datenschutz(o: Operator): Section[] {
     },
     {
       title: "Konto, Kinderprofile und Boxen",
-      text: "Als Elternteil gibst du an, was du für deine Boxx brauchst: deinen Namen und deine E-Mail, Name, Alter oder Geburtsdatum, Geschlecht, Interessen und Größen deines Kindes, dazu Wünsche, Fotos, Datum und Ort der Feier und deine Gästeliste. Trage bitte nur Angaben ein, die du weitergeben darfst.\nWer den Link zu deiner Boxx hat, sieht deren Inhalt, zum Beispiel Titel, Name des Kindes, Datum, Ort und Wünsche.\nBoxen und Kinderprofile kannst du selbst löschen. Dein Konto löschen wir auf Anfrage. In Sicherungskopien bleiben gelöschte Daten noch bis zu 14 Tage.\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzung der App).",
+      text: "Als Elternteil gibst du an, was du für deine Boxx brauchst: deinen Namen und deine E-Mail, Name, Alter oder Geburtsdatum, Geschlecht, Interessen und Größen deines Kindes, dazu Wünsche, Fotos, Datum und Ort der Feier und deine Gästeliste. Trage bitte nur Angaben ein, die du weitergeben darfst.\nWer den Link zu deiner Boxx hat, sieht deren Inhalt, zum Beispiel Titel, Name des Kindes, Datum, Ort und Wünsche.\nBoxen, Kinderprofile und dein ganzes Konto kannst du jederzeit selbst löschen (Familie → Konto löschen). Fotos gelöschter Wünsche entfernen wir spätestens nach zwei Tagen. In Sicherungskopien bleiben gelöschte Daten noch bis zu 14 Tage.\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzung der App).",
     },
     {
       title: "Als Gast reservieren oder zusagen",

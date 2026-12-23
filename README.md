@@ -132,8 +132,10 @@ npm run build   # Produktions-Build
 
 ## Online stellen
 
-Kostenlos auf einem Google-Cloud-Gratisserver mit Docker, HTTPS, Auto-Update und Backups:
-**[docs/DEPLOY-GOOGLE-CLOUD.md](docs/DEPLOY-GOOGLE-CLOUD.md)** (Installationsskript: `deploy/install.sh`).
+Auf einem kleinen Server in Deutschland mit Docker, HTTPS, Auto-Update und Backups:
+**[docs/DEPLOY-DEUTSCHLAND.md](docs/DEPLOY-DEUTSCHLAND.md)** (Installationsskript: `deploy/install.sh`).
+Die Datenschutz-Vorlage setzt einen Server in Deutschland voraus. Der Gratis-Server in den USA
+([Anleitung](docs/DEPLOY-GOOGLE-CLOUD.md)) taugt nur zum Ausprobieren ohne echte Nutzerdaten.
 
 ## Erinnerungen einrichten
 
@@ -178,4 +180,5 @@ src/
 Fotos werden vor dem Upload im Browser verkleinert und als neues JPEG gespeichert – dabei gehen
 EXIF-/GPS-Daten verloren. An die KI werden nur Alter, Geschlecht, Interessen, No-Gos, „hat schon“ und Listentitel
 übermittelt – nie Namen oder Geburtsdaten. Gäste-Listen sind per `noindex` vor Suchmaschinen
-geschützt; der Link kann jederzeit zurückgesetzt werden.
+geschützt; der Link kann jederzeit zurückgesetzt werden. Eltern löschen ihr Konto selbst unter
+**Familie → Konto löschen**; Fotos ohne Wunsch entfernt der tägliche Lauf.

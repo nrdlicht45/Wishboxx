@@ -35,6 +35,11 @@ export default async function FamiliePage() {
         })}
       </div>
       <Link href="/recipients/new" className="btn-ghost"><Icon name="plus" /> Kind / Person hinzufügen</Link>
+      <section className="card space-y-2">
+        <h2 className="text-lg">Dein Konto</h2>
+        <p className="muted break-words">{user.is_guest ? "Noch nicht gesichert, ohne E-Mail." : `Angemeldet als ${user.email}`}</p>
+        <Link href="/konto/loeschen" className="inline-flex min-h-11 items-center underline">Konto löschen</Link>
+      </section>
     </div>
   );
 }

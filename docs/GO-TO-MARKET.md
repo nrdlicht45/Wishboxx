@@ -21,7 +21,7 @@ Alles im Plan ist kostenlos machbar. Bezahlte Werbung ist optional und kommt ers
 
 | Baustein | Kostenlose Lösung |
 |---|---|
-| Server | Google Cloud „Always Free“ e2-micro (Anleitung: `docs/DEPLOY-GOOGLE-CLOUD.md`) |
+| Server | kleiner Server in Deutschland, rund 7–8 €/Monat (Anleitung: `docs/DEPLOY-DEUTSCHLAND.md`) |
 | Adresse | sslip.io oder DuckDNS (eigene `.de`-Domain optional, ca. 1 € im ersten Jahr) |
 | E-Mail / Double-Opt-in | Brevo (Gratis-Tarif) |
 | Impressum & Datenschutz | kostenlose Generatoren, z.B. e-recht24 Basisversion (Entwurf, rechtlich prüfen lassen) |
@@ -99,7 +99,7 @@ Nur wenn der organische Test vielversprechend ist.
 ## Nächste Schritte (wenn es weitergeht)
 
 1. ✅ **Warteliste in die App einbauen** (`/admin/warteliste`): Schalter „Wartelisten-Modus“, Formular mit Double-Opt-in, Platz-Anzeige, Empfehlungs-Link, Auswertung im Admin-Bereich; Demo bleibt verlinkt
-2. **App bereitstellen** auf dem Google-Gratis-Server (Claude kann das mit Google-Login und aktivierter Abrechnung von hier aus übernehmen)
+2. **App bereitstellen** auf einem Server in Deutschland
 3. **Material für Läden**: druckfertiger Flyer/Aufsteller (A6/A5) mit QR-Code als PDF
 4. **Content-Paket**: 5 Reel-Skripte, Texte für Gruppen-Umfragen, Pinterest-Pin-Texte
 5. Schwellen festlegen, starten, nach 4 und 8 Wochen auswerten
@@ -107,5 +107,5 @@ Nur wenn der organische Test vielversprechend ist.
 ## Links
 
 - Demo: https://claude.ai/artifact/MiRLEBJq4YwB2oacjihgj4 (vor dem Teilen über „Teilen“ freigeben)
-- Bereitstellung: `docs/DEPLOY-GOOGLE-CLOUD.md`
+- Bereitstellung: `docs/DEPLOY-DEUTSCHLAND.md`
 - Marktanalyse & Roadmap: `docs/MARKTANALYSE.md`
