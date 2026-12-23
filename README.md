@@ -100,9 +100,9 @@ Gäste-Links und Eingeladene kommen weiter hinein.
 - Danke-Seite mit Platz und Empfehlungs-Link: 10 Plätze pro geworbener Familie, ab 5 kommt die Einladung sofort
 - Code für Testfamilien, Einladungen einzeln oder nach Monat (höchstens 100 pro Klick), CSV-Export
 - Herkunft über `/?q=insta`, `?q=laden` …; drei Werbesprüche laufen zufällig gegeneinander, gezählt ohne Cookie
-- Dort auch: Demo-Link, Impressum und Datenschutzerklärung
+- Dort auch: Demo-Link und Betreiberdaten. Impressum und Datenschutzerklärung füllen sich daraus (`src/lib/legal.ts`), eigene Texte gehen vor
 
-**Vor dem Start nötig:** SMTP-Zugang (z.B. Brevo), Impressum, Datenschutzerklärung.
+**Vor dem Start nötig:** SMTP-Zugang (z.B. Brevo), Betreiberdaten, Rechtstexte prüfen lassen.
 
 ## Tech-Stack
 

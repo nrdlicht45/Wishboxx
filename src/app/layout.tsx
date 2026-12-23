@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+// Schriften liegen auf dem eigenen Server (keine Verbindung zu Google beim Besuch)
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/comfortaa";
 import "./globals.css";
 import { getCurrentUser } from "@/lib/auth";
 import { logout } from "./actions";
@@ -36,13 +39,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const open = await canStart();
   return (
     <html lang="de">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="min-h-screen antialiased">
         <PwaRegister />
         <header className="px-3 pt-3">

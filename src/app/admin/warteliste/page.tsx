@@ -5,8 +5,9 @@ import { appUrl } from "@/lib/format";
 import { mailConfigured } from "@/lib/mailer";
 import { OCCASIONS } from "@/lib/repo";
 import { inviteFromWaitlist, newInviteCode, saveSiteTexts, toggleWaitlist } from "@/app/waitlistActions";
+import { OPERATOR_FIELDS, operatorComplete } from "@/lib/legal";
 import { SubmitButton } from "@/components/SubmitButton";
-import { AGES, CLAIMS, getRanked, getSetting, MONTHS, testCode, waitlistOn } from "@/lib/waitlist";
+import { AGES, CLAIMS, getOperator, getRanked, getSetting, MONTHS, testCode, waitlistOn } from "@/lib/waitlist";
 
 export const metadata = { title: "Warteliste – Admin" };
 
@@ -73,10 +74,11 @@ export default async function WaitlistAdmin({ searchParams }: { searchParams: Pr
     .all() as { email: string; c: number }[];
   const pains = db.prepare("SELECT pain FROM waitlist WHERE confirmed_at IS NOT NULL AND pain <> '' ORDER BY id DESC LIMIT 8").all() as { pain: string }[];
 
+  const operator = getOperator();
   const todo = [
     !mailConfigured() && "Der E-Mail-Versand ist nicht eingerichtet (SMTP). Ohne ihn kann sich niemand eintragen.",
-    !getSetting("impressum") && "Das Impressum fehlt noch.",
-    !getSetting("datenschutz") && "Die Datenschutzerklärung fehlt noch.",
+    !operatorComplete(operator) && !(getSetting("impressum") && getSetting("datenschutz")) &&
+      "Für Impressum und Datenschutz fehlen noch deine Angaben (ganz unten eintragen).",
     !getSetting("demo_url") && "Kein Demo-Link hinterlegt. Der Knopf „Demo ansehen“ ist deshalb ausgeblendet.",
   ].filter(Boolean) as string[];
 
@@ -202,21 +204,33 @@ export default async function WaitlistAdmin({ searchParams }: { searchParams: Pr
       </details>
 
       <section className="card space-y-4" id="texte">
-        <h2 className="text-lg">Demo-Link und Rechtstexte</h2>
+        <h2 className="text-lg">Deine Angaben und Demo-Link</h2>
+        <p>Trag deine Daten ein. <Link className="underline" href="/impressum">Impressum</Link> und <Link className="underline" href="/datenschutz">Datenschutz</Link> füllen sich damit von selbst.</p>
         {sp.gespeichert && <p role="status" className="chip chip-ok">Gespeichert</p>}
         <form action={saveSiteTexts} className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {OPERATOR_FIELDS.map((f) => (
+              <div key={f.key}>
+                <label className="label" htmlFor={`op-${f.key}`}>{f.label}</label>
+                <input className="input" id={`op-${f.key}`} name={`op_${f.key}`} type={f.key === "email" ? "email" : "text"} defaultValue={operator[f.key]} placeholder={f.hint} />
+              </div>
+            ))}
+          </div>
           <div>
             <label className="label" htmlFor="wl-demo">Demo-Link</label>
             <input className="input" id="wl-demo" name="demo_url" type="url" defaultValue={getSetting("demo_url")} placeholder="https://…" />
           </div>
+          <details className="space-y-4">
+            <summary className="cursor-pointer font-semibold">Eigene Texte statt der Vorlage (optional)</summary>
           <div>
-            <label className="label" htmlFor="wl-imp">Impressum</label>
+            <label className="label" htmlFor="wl-imp">Eigenes Impressum</label>
             <textarea className="input" id="wl-imp" name="impressum" rows={5} defaultValue={getSetting("impressum")} />
           </div>
           <div>
-            <label className="label" htmlFor="wl-ds">Datenschutzerklärung</label>
+            <label className="label" htmlFor="wl-ds">Eigene Datenschutzerklärung</label>
             <textarea className="input" id="wl-ds" name="datenschutz" rows={8} defaultValue={getSetting("datenschutz")} />
           </div>
+          </details>
           <SubmitButton className="btn">Speichern</SubmitButton>
         </form>
       </section>

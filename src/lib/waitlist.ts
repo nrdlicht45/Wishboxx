@@ -5,6 +5,7 @@ import { getCurrentUser } from "./auth";
 import { sendMail } from "./mailer";
 import { appUrl } from "./format";
 import { rankWaitlist } from "./ranking";
+import { OPERATOR_FIELDS, type Operator } from "./legal";
 
 export { PLACES_PER_REFERRAL, REFERRALS_FOR_INSTANT } from "./ranking";
 
@@ -44,6 +45,10 @@ export function getSetting(key: string): string {
 }
 export function setSetting(key: string, value: string) {
   getDb().prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(key, value);
+}
+/** Angaben zum Betreiber für Impressum und Datenschutz (im Admin-Bereich gepflegt). */
+export function getOperator(): Operator {
+  return Object.fromEntries(OPERATOR_FIELDS.map((f) => [f.key, getSetting(`op_${f.key}`)])) as unknown as Operator;
 }
 export const waitlistOn = () => getSetting("waitlist_mode") === "1";
 

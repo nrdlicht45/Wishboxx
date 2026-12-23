@@ -205,3 +205,13 @@ test("Herkunft und CSV-Felder werden bereinigt", () => {
   assert.equal(cleanSource("<>"), "direkt");
   assert.equal(csvCell('=1+"a"'), `"'=1+""a"""`);
 });
+
+import { datenschutz, impressum, operatorComplete } from "../src/lib/legal.ts";
+test("Rechtstexte füllen sich mit den Betreiberdaten", () => {
+  const o = { name: "Erika Muster", street: "Weg 1", city: "12345 Ort", email: "hallo@example.de", phone: "", vat: "" };
+  assert.ok(operatorComplete(o));
+  assert.ok(!operatorComplete({ ...o, street: " " }));
+  const all = [...impressum(o), ...datenschutz(o)];
+  assert.ok(all.every((s) => s.text && !/undefined|false|Telefon/.test(s.text)));
+  assert.ok(impressum({ ...o, vat: "DE1" }).some((s) => s.text === "DE1"));
+});

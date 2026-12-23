@@ -1,14 +1,11 @@
-import { getSetting } from "@/lib/waitlist";
+import { LegalPage } from "@/components/LegalPage";
+import { impressum, operatorComplete } from "@/lib/legal";
+import { getOperator, getSetting } from "@/lib/waitlist";
 
 export const metadata = { title: "Impressum – Wishboxx" };
 export const dynamic = "force-dynamic";
 
-/** Text wird im Admin-Bereich unter „Warteliste“ gepflegt. */
 export default function Page() {
-  return (
-    <article className="card mx-auto max-w-2xl space-y-3">
-      <h1 className="text-3xl">Impressum</h1>
-      <p className="whitespace-pre-line break-words">{getSetting("impressum") || "Dieser Text folgt noch."}</p>
-    </article>
-  );
+  const operator = getOperator();
+  return <LegalPage title="Impressum" custom={getSetting("impressum")} sections={operatorComplete(operator) ? impressum(operator) : null} />;
 }

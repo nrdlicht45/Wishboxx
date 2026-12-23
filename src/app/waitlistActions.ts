@@ -10,6 +10,7 @@ import { appUrl } from "@/lib/format";
 import { OCCASIONS } from "@/lib/repo";
 import { isSafeHttpUrl } from "@/lib/affiliate";
 import { cleanSource } from "@/lib/ranking";
+import { OPERATOR_FIELDS } from "@/lib/legal";
 import {
   AGES, checkInvite, CLAIMS, countReferrals, getEntry, getRanked, INVITE_COOKIE, readableCode,
   REFERRALS_FOR_INSTANT, sendInvite, setSetting, type WaitlistEntry, waitlistOn,
@@ -118,6 +119,7 @@ export async function saveSiteTexts(fd: FormData) {
   await requireAdmin();
   const demo = str(fd, "demo_url", 500);
   setSetting("demo_url", demo && isSafeHttpUrl(demo) ? demo : "");
+  for (const f of OPERATOR_FIELDS) setSetting(`op_${f.key}`, str(fd, `op_${f.key}`, 200));
   setSetting("impressum", str(fd, "impressum", 20000));
   setSetting("datenschutz", str(fd, "datenschutz", 60000));
   revalidatePath("/", "layout");

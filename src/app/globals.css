@@ -2,8 +2,8 @@
 
 /* Stil D „Glow“: schimmernde Pastellverläufe, runde Display-Schrift, weiße Karten, Verlaufs-Buttons */
 @theme {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Comfortaa", "Outfit", ui-sans-serif, sans-serif;
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Comfortaa Variable", "Outfit Variable", ui-sans-serif, sans-serif;
 }
 
 :root {
