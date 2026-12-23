@@ -1,13 +1,16 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { QuickStart, type KnownChild } from "@/components/QuickStart";
 import { LoginLinkForm } from "@/components/LoginLinkForm";
 import { getDb } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import { canStart } from "@/lib/waitlist";
 import { getMemoCounts, getRecipients, recipientAge } from "@/lib/repo";
 
 export const metadata = { title: "Boxx packen – Wishboxx" };
 
 export default async function StartPage() {
+  if (!(await canStart())) redirect("/warteliste");
   const user = await getCurrentUser();
   let known: KnownChild[] = [];
   if (user?.is_guest) {

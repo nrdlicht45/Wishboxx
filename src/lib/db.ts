@@ -157,6 +157,34 @@ CREATE TABLE IF NOT EXISTS login_tokens (
   used INTEGER NOT NULL DEFAULT 0
 );
 
+-- Warteliste (Double-Opt-in): token = Bestätigen, Platz ansehen, abmelden; ref_code = öffentlicher Empfehlungs-Link
+CREATE TABLE IF NOT EXISTS waitlist (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  occasion TEXT NOT NULL,
+  event_month INTEGER NOT NULL,
+  ages TEXT NOT NULL DEFAULT '',
+  pain TEXT NOT NULL DEFAULT '',
+  source TEXT NOT NULL DEFAULT 'direkt',
+  claim TEXT NOT NULL DEFAULT '',
+  token TEXT NOT NULL UNIQUE,
+  ref_code TEXT NOT NULL UNIQUE,
+  referred_by INTEGER REFERENCES waitlist(id) ON DELETE SET NULL,
+  last_mail_at TEXT,
+  confirmed_at TEXT,
+  invite_token TEXT UNIQUE,
+  invited_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Anonyme Zählung: Aufrufe der Startseite pro Werbespruch und Tag
+CREATE TABLE IF NOT EXISTS claim_views (
+  day TEXT NOT NULL,
+  claim TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, claim)
+);
+
 CREATE INDEX IF NOT EXISTS idx_items_list ON items(list_id);
 CREATE INDEX IF NOT EXISTS idx_res_item ON reservations(item_id);
 CREATE INDEX IF NOT EXISTS idx_clicks_provider ON clicks(provider_id);
@@ -215,6 +243,11 @@ const COLUMN_MIGRATIONS: [table: string, column: string, ddl: string][] = [
   ["lists", "owner_reminder_stage", "INTEGER NOT NULL DEFAULT 0"],
   // Nach dem Fest: 1 = „Wie war's?“-Erinnerung gesendet, 2 = Archiv-Vorwarnung gesendet
   ["lists", "after_stage", "INTEGER NOT NULL DEFAULT 0"],
+  // Freiwillige Erinnerung an die Feier per E-Mail
+  ["rsvps", "guest_email", "TEXT"],
+  ["rsvps", "reminder_stage", "INTEGER NOT NULL DEFAULT 0"],
+  // Womit das Konto trotz Warteliste gestartet wurde: 'code' (Testfamilie) oder 'liste'
+  ["users", "invite_via", "TEXT NOT NULL DEFAULT ''"],
 ];
 
 function migrate(db: Database.Database) {

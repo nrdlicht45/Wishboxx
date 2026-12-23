@@ -10,6 +10,7 @@ export interface ExistingRsvp {
   kids: number | null;
   other_gift: number;
   message: string;
+  guest_email: string | null;
 }
 
 /** Gäste melden sich zur Feier an oder ab – optional „wir schenken etwas anderes“, ohne zu sagen was. */
@@ -18,11 +19,14 @@ export function RsvpForm({
   existing,
   defaultName,
   childName,
+  canRemind,
 }: {
   listToken: string;
   existing: ExistingRsvp | null;
   defaultName: string;
   childName: string;
+  /** Nur mit Datum lässt sich an die Feier erinnern. */
+  canRemind: boolean;
 }) {
   const [state, action] = useActionState<RsvpState | undefined, FormData>(submitRsvp, undefined);
   const [editing, setEditing] = useState(!existing);
@@ -31,13 +35,14 @@ export function RsvpForm({
   const done = (state?.ok || existing) && !editing;
   if (done) {
     const yes = state?.ok ? state.status === "yes" : existing?.status === "yes";
+    const reminder = yes && (state?.ok ? state.reminder : !!existing?.guest_email);
     return (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-3">
           <span className="ic-bubble" style={{ width: 40, height: 40 }}><Icon name={yes ? "check" : "heart"} /></span>
           <span>
             <strong>{yes ? "Ihr seid dabei!" : "Schade – danke für die Rückmeldung."}</strong>
-            <span className="muted block text-sm">Die Familie weiß Bescheid.</span>
+            <span className="muted block text-sm">Die Familie weiß Bescheid.{reminder && " Wir erinnern dich rechtzeitig per E-Mail."}</span>
           </span>
         </p>
         <button type="button" className="btn-ghost" onClick={() => setEditing(true)}>Ändern</button>
@@ -84,6 +89,16 @@ export function RsvpForm({
         <input className="input" id="rs-msg" name="message" defaultValue={existing?.message ?? ""}
           placeholder={`z.B. Wir bringen ${childName} um 15 Uhr`} />
       </div>
+      {status === "yes" && canRemind && (
+        <div>
+          <label className="label" htmlFor="rs-email">Sollen wir dich an die Feier erinnern? (freiwillig)</label>
+          <input className="input" id="rs-email" name="guest_email" type="email" inputMode="email" autoComplete="email"
+            defaultValue={existing?.guest_email ?? ""} placeholder="Deine E-Mail" aria-describedby="rs-email-hint" />
+          <p id="rs-email-hint" className="muted mt-1 text-sm">
+            Kommt automatisch 7 und 2 Tage vorher, mit Termin und Link zur Kiste. Danach löschen wir die Adresse.
+          </p>
+        </div>
+      )}
       {state?.error && <p className="text-sm font-semibold" style={{ color: "var(--pink-ink)" }}>{state.error}</p>}
       <SubmitButton className="btn">Rückmeldung senden</SubmitButton>
     </form>

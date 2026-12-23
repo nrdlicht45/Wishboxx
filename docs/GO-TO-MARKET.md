@@ -98,7 +98,7 @@ Nur wenn der organische Test vielversprechend ist.
 
 ## Nächste Schritte (wenn es weitergeht)
 
-1. **Warteliste in die App einbauen**: Schalter „Wartelisten-Modus“, Formular mit Double-Opt-in, Platz-Anzeige, Empfehlungs-Link, Auswertung im Admin-Bereich; Demo bleibt verlinkt
+1. ✅ **Warteliste in die App einbauen** (`/admin/warteliste`): Schalter „Wartelisten-Modus“, Formular mit Double-Opt-in, Platz-Anzeige, Empfehlungs-Link, Auswertung im Admin-Bereich; Demo bleibt verlinkt
 2. **App bereitstellen** auf dem Google-Gratis-Server (Claude kann das mit Google-Login und aktivierter Abrechnung von hier aus übernehmen)
 3. **Material für Läden**: druckfertiger Flyer/Aufsteller (A6/A5) mit QR-Code als PDF
 4. **Content-Paket**: 5 Reel-Skripte, Texte für Gruppen-Umfragen, Pinterest-Pin-Texte

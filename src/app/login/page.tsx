@@ -2,9 +2,11 @@ import Link from "next/link";
 import { AuthForm } from "@/components/AuthForm";
 import { LoginLinkForm } from "@/components/LoginLinkForm";
 import { login } from "../actions";
+import { canStart } from "@/lib/waitlist";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; abgelaufen?: string }> }) {
   const { next, abgelaufen } = await searchParams;
+  const open = await canStart();
   return (
     <div className="mx-auto max-w-md space-y-5">
       <div className="card space-y-4">
@@ -14,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <LoginLinkForm next={next} />
       </div>
       <p className="muted text-center text-sm">
-        Neu hier? <Link className="underline" href="/start">Erste Boxx packen – ohne Anmeldung</Link>
+        Neu hier? {open ? <Link className="underline" href="/start">Erste Boxx packen – ohne Anmeldung</Link> : <Link className="underline" href="/warteliste">Auf die Warteliste</Link>}
       </p>
       <details className="text-sm">
         <summary className="muted cursor-pointer text-center">Mit Passwort anmelden</summary>

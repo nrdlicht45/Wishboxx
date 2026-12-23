@@ -23,6 +23,8 @@
   --chip-ink: #5b3fb8;
   --bg: linear-gradient(160deg, #fde7f4 0%, #f1ebff 45%, #ddf2ff 100%);
   --grad: linear-gradient(90deg, var(--blue), var(--violet) 50%, var(--pink));
+  /* Dunklerer Verlauf für Flächen mit weißem Text */
+  --grad-deep: linear-gradient(150deg, #3767d6, #7a45d0 55%, #c8378a);
   --shadow: 0 6px 24px rgba(120, 80, 170, 0.1);
 }
 
@@ -75,6 +77,12 @@ h1, h2, .display {
     border-radius: 1rem; padding: 0.65rem 0.9rem; font-size: 1rem; min-height: 44px;
   }
   .input:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(168, 107, 255, 0.2); }
+  .age-pill {
+    position: relative; display: flex; align-items: center; justify-content: center; min-height: 46px; cursor: pointer;
+    border: 1.5px solid var(--line); border-radius: 999px; background: var(--field); font-weight: 600;
+  }
+  .age-pill:has(:checked) { background: #5b3fb8; border-color: #5b3fb8; color: #fff; }
+  .age-pill:has(:focus-visible) { box-shadow: 0 0 0 3px rgba(168, 107, 255, 0.4); }
   .label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--muted); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px;

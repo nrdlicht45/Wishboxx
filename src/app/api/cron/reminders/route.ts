@@ -5,6 +5,7 @@ import { appUrl, dateDe } from "@/lib/format";
 import { pushToUser, hasPush } from "@/lib/push";
 import { ownerSummary } from "@/lib/summary";
 import { afterEventJob } from "@/lib/lifecycle";
+import { purgeUnconfirmed } from "@/lib/waitlist";
 
 /** Erinnerung an die Boxx-Inhaberin: 14, 7 und 2 Tage vor dem Fest. */
 const OWNER_STAGES = [
@@ -46,6 +47,55 @@ async function remindOwners(): Promise<number> {
     }
     if (ok) {
       db.prepare("UPDATE lists SET owner_reminder_stage = ? WHERE id = ?").run(due, l.id);
+      sent++;
+    }
+  }
+  return sent;
+}
+
+/** Gäste, die zugesagt und ihre E-Mail angegeben haben: 7 und 2 Tage vorher an Feier und Kiste erinnern. */
+async function remindRsvps(): Promise<number> {
+  const db = getDb();
+  // Nach dem Fest wird die Adresse nicht mehr gebraucht
+  db.prepare("UPDATE rsvps SET guest_email = NULL WHERE guest_email IS NOT NULL AND list_id IN (SELECT id FROM lists WHERE event_date < date('now', '-1 day'))").run();
+  const rows = db
+    .prepare(
+      `SELECT v.id, v.token, v.list_id, v.guest_name, v.guest_email, v.reminder_stage,
+              l.title, l.event_date, l.event_time, l.location, l.share_token
+       FROM rsvps v JOIN lists l ON l.id = v.list_id
+       WHERE v.status = 'yes' AND v.guest_email IS NOT NULL AND l.archived = 0 AND l.event_date >= date('now')`,
+    )
+    .all() as {
+    id: number; token: string; list_id: number; guest_name: string; guest_email: string; reminder_stage: number;
+    title: string; event_date: string; event_time: string; location: string; share_token: string;
+  }[];
+  const update = db.prepare("UPDATE rsvps SET reminder_stage = ? WHERE id = ?");
+  // Wer für diese Stufe schon eine Geschenk-Erinnerung bekommen hat, bekommt keine zweite Mail
+  const already = db.prepare(
+    `SELECT 1 FROM reservations r JOIN items i ON i.id = r.item_id
+     WHERE i.list_id = ? AND lower(r.guest_email) = ? AND r.purchased = 0 AND r.reminder_stage >= ?`,
+  );
+  let sent = 0;
+  for (const v of rows) {
+    const stage = reminderDue({ eventDate: v.event_date, purchased: false, currentStage: v.reminder_stage, hasEmail: true });
+    if (!stage) continue;
+    if (already.get(v.list_id, v.guest_email.toLowerCase(), stage)) {
+      update.run(stage, v.id);
+      continue;
+    }
+    const days = daysUntil(v.event_date);
+    const when = days === 0 ? "heute" : days === 1 ? "morgen" : `in ${days} Tagen`;
+    const ok = await sendMail(
+      v.guest_email,
+      `Erinnerung: ${v.title} ist ${when}`,
+      `Hallo ${v.guest_name},\n\n„${v.title}“ ist ${when}, und ihr seid dabei!\n\n` +
+        `Wann: ${dateDe(v.event_date)}${v.event_time ? `, ${v.event_time} Uhr` : ""}\n` +
+        (v.location ? `Wo: ${v.location}\n` : "") +
+        `\nNoch kein Geschenk? Hier geht es zur Kiste:\n${appUrl()}/k/${v.share_token}\n\n` +
+        `Keine Erinnerung mehr: ${appUrl()}/erinnerung/${v.token}\n\nDein Wishboxx-Team`,
+    );
+    if (ok) {
+      update.run(stage, v.id);
       sent++;
     }
   }
@@ -101,7 +151,8 @@ export async function GET(req: Request) {
       sent++;
     }
   }
+  const rsvps = await remindRsvps();
   const owners = await remindOwners();
   const after = await afterEventJob();
-  return Response.json({ checked: rows.length, sent, owners, after });
+  return Response.json({ checked: rows.length, sent, rsvps, owners, after, waitlistPurged: purgeUnconfirmed() });
 }

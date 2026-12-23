@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { applyAffiliate, isSafeHttpUrl } from "@/lib/affiliate";
@@ -44,7 +45,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl">Admin</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl">Admin</h1>
+        <Link href="/admin/warteliste" className="btn">Warteliste</Link>
+      </div>
 
       <section className="grid gap-3 sm:grid-cols-5">
         {[

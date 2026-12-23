@@ -80,7 +80,8 @@ verschieben (z.B. vom Geburtstag nach Weihnachten). Reservierte Wünsche bleiben
 - Kein Account, keine App: Link öffnen → „Ich schenke das“ → Name → fertig
 - Filter „passend zum Budget“, eigene Reservierungen stornierbar
 - „Gekauft ✓“-Häkchen, Kalendereintrag mit Erinnerung, E-Mail-Bestätigung mit Verwaltungs-Link
-- Erinnerungs-Mails 7 und 2 Tage vor der Feier – nur an Gäste, die noch nicht „gekauft“ markiert haben
+- Erinnerungs-Mails 7 und 2 Tage vor der Feier: ans Geschenk (bis es „gekauft“ ist) und an die Feier selbst (bei Zusage
+  mit freiwilliger E-Mail). Pro Stufe kommt nur eine Mail; Gäste ohne E-Mail erinnert die Familie per WhatsApp-Knopf
 
 **Für den Betreiber (Admin)**
 - Affiliate-Partner verwalten (Domains, `?tag=`-Parameter oder Deeplink-Vorlage mit `{url}`, Priorität)
@@ -89,6 +90,19 @@ verschieben (z.B. vom Geburtstag nach Weihnachten). Reservierte Wünsche bleiben
 - **Neuen Shop per Beispiel-Link anlegen:** AWIN-, Tradedoubler-, Webgains-Deeplinks und Shop-Parameter
   (z.B. Amazon `tag=`) werden automatisch erkannt; unbekannte Formate schlägt die KI vor (nur IDs, die im Link stehen)
 - Statistik, „Shops ohne Partner“ (mit „Partner anlegen“), Link-Tester
+
+## Wartelisten-Modus
+
+Unter **/admin/warteliste** an- und ausschalten. Ist er an, können Besucher sich nur eintragen; bestehende Konten,
+Gäste-Links und Eingeladene kommen weiter hinein.
+
+- Formular (Anlass, Monat, Alter, E-Mail) mit Double-Opt-in; unbestätigte Adressen löscht der tägliche Lauf nach 14 Tagen
+- Danke-Seite mit Platz und Empfehlungs-Link: 10 Plätze pro geworbener Familie, ab 5 kommt die Einladung sofort
+- Code für Testfamilien, Einladungen einzeln oder nach Monat (höchstens 100 pro Klick), CSV-Export
+- Herkunft über `/?q=insta`, `?q=laden` …; drei Werbesprüche laufen zufällig gegeneinander, gezählt ohne Cookie
+- Dort auch: Demo-Link, Impressum und Datenschutzerklärung
+
+**Vor dem Start nötig:** SMTP-Zugang (z.B. Brevo), Impressum, Datenschutzerklärung.
 
 ## Tech-Stack
 

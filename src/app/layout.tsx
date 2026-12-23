@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { logout } from "./actions";
 import { PwaRegister } from "@/components/PwaRegister";
 import { TabBar } from "@/components/TabBar";
+import { canStart } from "@/lib/waitlist";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
@@ -32,6 +33,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
+  const open = await canStart();
   return (
     <html lang="de">
       <head>
@@ -65,7 +67,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ) : (
                 <>
                   <Link href="/login" className="btn-ghost hidden sm:inline-flex">Anmelden</Link>
-                  <Link href="/start" className="btn whitespace-nowrap">Boxx packen</Link>
+                  {open ? (
+                    <Link href="/start" className="btn whitespace-nowrap">Boxx packen</Link>
+                  ) : (
+                    <Link href="/warteliste" className="btn whitespace-nowrap">Warteliste</Link>
+                  )}
                 </>
               )}
             </div>
@@ -76,6 +82,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer className="mx-auto max-w-5xl px-4 pb-10 pt-6 text-xs muted">
           * Mit Sternchen markierte Links sind Affiliate-Links. Kaufst du darüber ein, erhält Wishboxx eine kleine
           Provision – für dich ändert sich am Preis nichts. So bleibt Wishboxx für Familien kostenlos.
+          <span className="mt-3 flex gap-5 text-sm">
+            <Link className="underline" href="/impressum">Impressum</Link>
+            <Link className="underline" href="/datenschutz">Datenschutz</Link>
+          </span>
         </footer>
       </body>
     </html>

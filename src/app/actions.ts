@@ -48,6 +48,7 @@ import { recognizeProduct, type RecognizedProduct } from "@/lib/vision";
 import { MAX_UPLOAD_BYTES, saveUpload, sniffImage, UPLOAD_PATH_RE } from "@/lib/uploads";
 import { appUrl, dateDe } from "@/lib/format";
 import { getReservationByToken } from "@/lib/repo";
+import { canStart, hasInvite, inviteVia, waitlistOn } from "@/lib/waitlist";
 import { suggestGifts, type GiftIdea, type SuggestionResult } from "@/lib/suggestions";
 
 export type IdeaWithLink = GiftIdea & { url: string | null };
@@ -78,6 +79,9 @@ export async function register(_: unknown, fd: FormData) {
   const db = getDb();
   if (db.prepare("SELECT 1 FROM users WHERE email = ?").get(email)) {
     return { error: "Diese E-Mail ist bereits registriert." };
+  }
+  if (!(await canStart()) && email !== (process.env.ADMIN_EMAIL || "").toLowerCase()) {
+    return { error: "Wishboxx startet bald. Trag dich auf der Warteliste ein, dann laden wir dich ein." };
   }
   const hasAdmin = db.prepare("SELECT 1 FROM users WHERE is_admin = 1").get();
   const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase();
@@ -561,6 +565,23 @@ export async function requestLoginLink(_: unknown, fd: FormData): Promise<LinkSt
   const email = str(fd, "email", 200).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "Bitte eine gültige E-Mail-Adresse eingeben." };
   const current = await getCurrentUser();
+  if (waitlistOn() && !current && !(await hasInvite())) {
+    // Warteliste an: nur bestehende Konten anmelden. Antwort bleibt gleich, damit niemand Adressen ausprobieren kann.
+    const known = getDb().prepare("SELECT 1 FROM users WHERE email = ?").get(email);
+    if (!known && email !== (process.env.ADMIN_EMAIL || "").toLowerCase()) {
+      const ok = await sendMail(
+        email,
+        "Wishboxx startet bald",
+        `Hallo!\n\nZu dieser E-Mail gibt es noch kein Wishboxx-Konto. Wir starten gerade Schritt für Schritt.\n` +
+          `Trag dich auf der Warteliste ein, dann laden wir dich rechtzeitig vor der nächsten Feier ein:\n${appUrl()}/warteliste\n\n` +
+          `Du hast nichts angefordert? Dann ignoriere diese E-Mail einfach.\n\nDein Wishboxx-Team`,
+      );
+      if (!ok || (!mailConfigured() && process.env.NODE_ENV === "production")) {
+        return { error: "Die E-Mail konnte gerade nicht verschickt werden. Bitte später erneut versuchen." };
+      }
+      return { sent: true, email };
+    }
+  }
   const token = createLoginToken({
     email,
     name: str(fd, "name", 80),
@@ -631,6 +652,7 @@ function findSimilarBox(userId: number, childName: string, occasion: string, eve
 export async function quickStart(_: unknown, fd: FormData): Promise<QuickStartState> {
   const name = str(fd, "name", 60);
   if (!name) return { error: "Wie heißt das Kind?" };
+  if (!(await canStart())) return { error: "Wishboxx startet bald. Bitte trag dich auf der Warteliste ein." };
   const age = num(fd, "age");
   const occasion = pick(str(fd, "occasion"), OCCASIONS, "birthday");
   const eventDate = str(fd, "event_date", 10) || null;
@@ -650,6 +672,7 @@ export async function quickStart(_: unknown, fd: FormData): Promise<QuickStartSt
     }
   }
   const user = await getOrCreateGuest(str(fd, "parent", 60));
+  if (!current) db.prepare("UPDATE users SET invite_via = ? WHERE id = ?").run(await inviteVia(), user.id);
 
   // Vorhandenes Kind wiederverwenden (Auswahl im Schnellstart oder gleicher Name),
   // damit „hat schon“ und Merkzettel erhalten bleiben
@@ -992,7 +1015,7 @@ async function notifyReservation(token: string) {
 }
 
 // ---------------- Gäste: Rückmeldung zur Feier ----------------
-export type RsvpState = { ok?: boolean; status?: string; error?: string };
+export type RsvpState = { ok?: boolean; status?: string; reminder?: boolean; error?: string };
 
 /** Zusage/Absage zur Feier, optional „wir schenken etwas anderes“ – ohne Konto, änderbar über Cookie. */
 export async function submitRsvp(_: unknown, fd: FormData): Promise<RsvpState> {
@@ -1007,18 +1030,20 @@ export async function submitRsvp(_: unknown, fd: FormData): Promise<RsvpState> {
   const kids = status === "yes" && kidsRaw > 0 ? Math.min(20, Math.round(kidsRaw)) : null;
   const otherGift = fd.get("other_gift") ? 1 : 0;
   const message = str(fd, "message", 300);
+  const email = status === "yes" ? str(fd, "guest_email", 200).toLowerCase() || null : null;
+  if (email && !/^[^\s@]+@[^\s@]+$/.test(email)) return { error: "Bitte prüfe die E-Mail-Adresse." };
   const jar = await cookies();
   const key = `wb_r_${listToken}`;
   const db = getDb();
   const existing = jar.get(key)?.value;
   const row = existing ? (db.prepare("SELECT id FROM rsvps WHERE token = ? AND list_id = ?").get(existing, list.id) as { id: number } | undefined) : undefined;
   if (row) {
-    db.prepare("UPDATE rsvps SET guest_name=?, status=?, kids=?, other_gift=?, message=?, updated_at=datetime('now') WHERE id=?")
-      .run(name, status, kids, otherGift, message, row.id);
+    db.prepare("UPDATE rsvps SET guest_name=?, status=?, kids=?, other_gift=?, message=?, guest_email=?, updated_at=datetime('now') WHERE id=?")
+      .run(name, status, kids, otherGift, message, email, row.id);
   } else {
     const token = randomToken(12);
-    db.prepare("INSERT INTO rsvps (list_id, token, guest_name, status, kids, other_gift, message) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .run(list.id, token, name, status, kids, otherGift, message);
+    db.prepare("INSERT INTO rsvps (list_id, token, guest_name, status, kids, other_gift, message, guest_email) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
+      .run(list.id, token, name, status, kids, otherGift, message, email);
     jar.set(key, token, { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 365, path: "/" });
   }
   jar.set("wb_guest_name", name, { httpOnly: true, sameSite: "lax", maxAge: 60 * 60 * 24 * 365, path: "/" });
@@ -1029,7 +1054,14 @@ export async function submitRsvp(_: unknown, fd: FormData): Promise<RsvpState> {
   await pushToUser(list.user_id, { title: `${list.title}: ${row ? "Rückmeldung geändert" : "neue Rückmeldung"}`, body, url: `/lists/${list.id}#gaeste`, tag: `rsvp-${list.id}` });
   revalidatePath(`/k/${listToken}`);
   revalidatePath(`/lists/${list.id}`);
-  return { ok: true, status };
+  return { ok: true, status, reminder: !!email };
+}
+
+/** Gast möchte keine Erinnerung an die Feier mehr (Link aus der E-Mail) – die Adresse wird gelöscht. */
+export async function stopRsvpReminder(fd: FormData) {
+  const token = str(fd, "token", 40);
+  getDb().prepare("UPDATE rsvps SET guest_email = NULL WHERE token = ?").run(token);
+  revalidatePath(`/erinnerung/${token}`);
 }
 
 export async function saveInvitees(fd: FormData) {

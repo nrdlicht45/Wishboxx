@@ -64,7 +64,7 @@ export default async function GuestPage({
       : `Nur für die Danke-Liste der Familie. Andere Gäste sehen deinen Namen nicht${list.reveal_mode === "surprise" ? `, und ${childName} erfährt erst nach dem Fest, wer was schenkt` : ""}.`;
   const rsvpToken = jar.get(`wb_r_${token}`)?.value;
   const myRsvp = rsvpToken
-    ? (getDb().prepare("SELECT guest_name, status, kids, other_gift, message FROM rsvps WHERE token = ? AND list_id = ?").get(rsvpToken, list.id) as ExistingRsvp | undefined) ?? null
+    ? (getDb().prepare("SELECT guest_name, status, kids, other_gift, message, guest_email FROM rsvps WHERE token = ? AND list_id = ?").get(rsvpToken, list.id) as ExistingRsvp | undefined) ?? null
     : null;
   const myTokens = new Set((jar.get(`wb_g_${token}`)?.value ?? "").split(".").filter(Boolean));
   const all = getItemsWithStatus(list.id);
@@ -148,7 +148,8 @@ export default async function GuestPage({
       {!isOwner && !closed && (
         <section className="card space-y-3" aria-labelledby="rsvp-h">
           <h2 id="rsvp-h" className="text-lg">Kommt ihr{list.occasion === "birthday" ? " zur Feier" : ""}?</h2>
-          <RsvpForm listToken={token} existing={myRsvp} defaultName={rememberedName} childName={recipientName ?? "das Kind"} />
+          <RsvpForm listToken={token} existing={myRsvp} defaultName={rememberedName} childName={recipientName ?? "das Kind"}
+            canRemind={!!list.event_date && !eventIsOver(list)} />
         </section>
       )}
 

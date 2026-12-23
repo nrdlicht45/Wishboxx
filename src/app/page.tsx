@@ -2,13 +2,15 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { Icon, IconBubble } from "@/components/Icon";
+import { ClaimView } from "@/components/ClaimView";
+import { canStart, CLAIMS, getSetting } from "@/lib/waitlist";
 
 /** Was Wishboxx abnimmt – als Checkliste im Hero. */
 const CHECKS = [
   "Merkt sich, was sich deine Kinder wünschen",
-  "Schlägt Passendes vor",
+  "Schlägt Passendes altersgerecht vor",
   "Sammelt Zu- und Absagen zur Feier",
-  "Erinnert die Gäste",
+  "Erinnert Gäste automatisch an die Kiste und die Feier",
   "Meldet dir aktiv, was sich tut",
 ];
 
@@ -60,17 +62,30 @@ const FEATURES = [
   },
 ];
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   if (await getCurrentUser()) redirect("/dashboard");
+  const waiting = !(await canStart());
+  // Im Wartelisten-Modus laufen drei Werbesprüche zufällig gegeneinander (ohne Cookie, der Spruch wandert im Link mit)
+  const keys = Object.keys(CLAIMS);
+  const claimKey = waiting ? keys[Math.floor(Math.random() * keys.length)] : keys[0];
+  const claim = CLAIMS[claimKey];
+  const sp = await searchParams;
+  const params = new URLSearchParams({ c: claimKey });
+  const source = sp.q ?? sp.utm_source;
+  if (typeof source === "string") params.set("q", source.slice(0, 60));
+  if (typeof sp.w === "string") params.set("w", sp.w.slice(0, 20));
+  const joinHref = `/warteliste?${params}`;
+  const demo = getSetting("demo_url");
   return (
     <div className="space-y-14">
+      {waiting && <ClaimView claim={claimKey} />}
       <section className="flex flex-col items-center gap-5 py-8 text-center">
         <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold"
           style={{ background: "color-mix(in srgb, var(--card) 70%, transparent)" }}>
           <Icon name="heart" size={15} /> Geburtstag · Weihnachten · Ostern · Einschulung
         </span>
         <h1 className="max-w-3xl text-4xl leading-tight sm:text-6xl">
-          Alle Wünsche. Alle Feste. <span className="g">Kopf frei.</span>
+          {claim.text} <span className="g">{claim.accent}</span>
         </h1>
         <ul className="card w-full max-w-md space-y-3 text-left" aria-label="Was Wishboxx für dich erledigt">
           {CHECKS.map((c) => (
@@ -86,11 +101,26 @@ export default async function Home() {
           </li>
         </ul>
         <div className="flex flex-wrap justify-center gap-3">
-          <Link href="/start" className="btn text-lg">Erste Boxx packen – in 60 Sekunden</Link>
-          <Link href="/login" className="btn-ghost text-lg">Anmelden</Link>
+          {waiting ? (
+            <>
+              <Link href={joinHref} className="btn text-lg">Auf die Warteliste</Link>
+              {demo && <a href={demo} className="btn-ghost text-lg">Demo ansehen</a>}
+            </>
+          ) : (
+            <>
+              <Link href="/start" className="btn text-lg">Erste Boxx packen – in 60 Sekunden</Link>
+              <Link href="/login" className="btn-ghost text-lg">Anmelden</Link>
+            </>
+          )}
         </div>
+        {waiting && (
+          <div className="space-y-1">
+            <p className="muted">Wishboxx startet bald. Wir laden dich rechtzeitig vor der nächsten Feier ein.</p>
+            <Link href="/einladung" className="inline-flex min-h-11 items-center font-semibold underline">Ich habe einen Einladungscode</Link>
+          </div>
+        )}
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
-          <span className="inline-flex items-center gap-2"><span className="dot" />ohne Konto starten</span>
+          {!waiting && <span className="inline-flex items-center gap-2"><span className="dot" />ohne Konto starten</span>}
           <span className="inline-flex items-center gap-2"><span className="dot" />Gäste brauchen keine App</span>
           <span className="inline-flex items-center gap-2"><span className="dot" />Zu- und Absagen im Blick</span>
           <span className="inline-flex items-center gap-2"><span className="dot" />nie wieder doppelte Geschenke</span>
@@ -113,10 +143,10 @@ export default async function Home() {
       <section className="banner flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="display text-2xl">Bereit für das nächste Fest?</p>
-          <p className="mt-1 text-sm opacity-90">Drei Fragen, die KI packt die Ideen ein – kein Konto nötig.</p>
+          <p className="mt-1 text-sm opacity-90">{waiting ? "Sichere dir jetzt deinen Platz auf der Warteliste." : "Drei Fragen, die KI packt die Ideen ein – kein Konto nötig."}</p>
         </div>
-        <Link href="/start" className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold" style={{ color: "#2a2140" }}>
-          Jetzt starten
+        <Link href={waiting ? joinHref : "/start"} className="inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold" style={{ color: "#2a2140" }}>
+          {waiting ? "Platz sichern" : "Jetzt starten"}
         </Link>
       </section>
     </div>

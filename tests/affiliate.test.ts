@@ -186,3 +186,22 @@ test("KI-Standardmodell ist Haiku 5.5, ohne Ausweich-Parameter", () => {
   assert.equal(fallbackParams("claude-sonnet-5-5").fallbacks, "default");
   if (prev !== undefined) process.env.AI_MODEL = prev;
 });
+
+import { rankWaitlist, cleanSource, csvCell } from "../src/lib/ranking.ts";
+test("Warteliste: jede Empfehlung bringt 10 Plätze", () => {
+  const entries = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, refs: 0 }));
+  assert.equal(rankWaitlist(entries).get(25), 25);
+  entries[24].refs = 1;
+  const r = rankWaitlist(entries);
+  assert.equal(r.get(25), 15);
+  assert.equal(r.get(15), 16);
+  assert.equal(r.get(26), 26);
+  entries[24].refs = 4;
+  assert.equal(rankWaitlist(entries).get(25), 1);
+  assert.equal(new Set(rankWaitlist(entries).values()).size, 30);
+});
+test("Herkunft und CSV-Felder werden bereinigt", () => {
+  assert.equal(cleanSource("Insta Story!"), "insta-story");
+  assert.equal(cleanSource("<>"), "direkt");
+  assert.equal(csvCell('=1+"a"'), `"'=1+""a"""`);
+});

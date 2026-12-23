@@ -260,6 +260,8 @@ export interface Rsvp {
   kids: number | null;
   other_gift: number;
   message: string;
+  guest_email: string | null;
+  reminder_stage: number;
   created_at: string;
   updated_at: string;
 }
