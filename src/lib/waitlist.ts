@@ -53,7 +53,7 @@ export function readableCode(length: number): string {
   return Array.from({ length }, () => abc[crypto.randomInt(abc.length)]).join("");
 }
 export function testCode(): string {
-  if (!getSetting("invite_code")) setSetting("invite_code", `BOXX-${readableCode(6)}`);
+  if (!getSetting("invite_code")) setSetting("invite_code", `WBOXX-${readableCode(6)}`);
   return getSetting("invite_code");
 }
 
