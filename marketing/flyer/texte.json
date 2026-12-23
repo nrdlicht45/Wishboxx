@@ -1,0 +1,30 @@
+{
+  "qrLink": "https://wishboxx.de/?q=laden",
+  "domain": "wishboxx.de",
+  "spruch": ["Die Geburtstagskiste", "fürs Handy."],
+  "unterzeile": "Eltern packen Wünsche in eine Boxx. Gäste suchen sich per Link etwas aus. Ohne App, ohne Konto.",
+  "qrTitel": "Wishboxx startet bald.",
+  "qrText": "Code scannen und Platz auf der Warteliste sichern.",
+  "wuensche": [
+    { "titel": "Puzzle, 100 Teile", "bild": "puzzle", "marke": "im Laden", "art": "laden" },
+    { "titel": "Straßenmalkreide", "bild": "kreide", "marke": "Schon vergeben", "art": "ok" },
+    { "titel": "Wimmelbuch", "bild": "buch", "marke": "Herzenswunsch", "art": "herz" }
+  ],
+  "schritteTitel": "So geht’s",
+  "schritte": [
+    { "icon": "gift", "titel": "Boxx packen", "text": "Wünsche für dein Kind sammeln." },
+    { "icon": "share", "titel": "Link teilen", "text": "Zum Beispiel per WhatsApp an die Gäste." },
+    { "icon": "check", "titel": "Aussuchen lassen", "text": "Alle Gäste sehen, was schon vergeben ist." }
+  ],
+  "ladenHinweis": "Etwas Schönes hier im Laden entdeckt? Markiere den Wunsch als „im Laden“ und gib das Geschäft dazu an.",
+  "listeTitel": ["Du denkst an alles.", "Wishboxx denkt mit."],
+  "liste": [
+    "Merkt sich, was sich deine Kinder wünschen",
+    "Schlägt Passendes altersgerecht vor",
+    "Sammelt Zu- und Absagen zur Feier",
+    "Erinnert automatisch an deine Wishboxx",
+    "Meldet dir aktiv, was sich tut"
+  ],
+  "rueckseiteAufruf": "QR-Code vorne scannen und auf die Warteliste:",
+  "impressum": "[PLATZHALTER IMPRESSUM: Name · Straße Nr. · PLZ Ort · E-Mail]"
+}
