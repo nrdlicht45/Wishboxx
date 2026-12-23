@@ -10,7 +10,7 @@ const CHECKS = [
   "Merkt sich, was sich deine Kinder wünschen",
   "Schlägt Passendes altersgerecht vor",
   "Sammelt Zu- und Absagen zur Feier",
-  "Erinnert die Gäste automatisch an Wishboxx und Feier",
+  "Erinnert automatisch an deine Wishboxx",
   "Meldet dir aktiv, was sich tut",
 ];
 
