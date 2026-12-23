@@ -7,7 +7,7 @@ export default async function InvitePage({ searchParams }: { searchParams: Promi
   return (
     <div className="card mx-auto max-w-md space-y-4">
       <h1 className="text-3xl leading-tight">Schön, dass du <span className="g">dabei bist</span></h1>
-      <p className="muted">Mit deinem Code packst du sofort eure erste Kiste.</p>
+      <p className="muted">Mit deinem Code packst du sofort eure erste Boxx.</p>
       <InviteForm code={typeof code === "string" ? code.slice(0, 60) : ""} />
     </div>
   );

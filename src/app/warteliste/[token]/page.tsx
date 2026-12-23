@@ -42,7 +42,7 @@ export default async function PlacePage({ params }: { params: Promise<{ token: s
         {entry.invited_at ? (
           <>
             <h1 className="text-4xl leading-tight">Du bist dabei!</h1>
-            <p className="pb-4 text-lg">Pack jetzt eure erste Kiste.</p>
+            <p className="pb-4 text-lg">Pack jetzt eure erste Boxx.</p>
             <Link href={`/einladung?code=${encodeURIComponent(entry.invite_token ?? "")}`}
               className="inline-flex min-h-12 items-center rounded-full bg-white px-7 text-lg font-semibold" style={{ color: "#2a2140" }}>
               Loslegen

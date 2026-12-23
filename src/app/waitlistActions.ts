@@ -110,7 +110,7 @@ export async function toggleWaitlist() {
 
 export async function newInviteCode() {
   await requireAdmin();
-  setSetting("invite_code", `KISTE-${readableCode(6)}`);
+  setSetting("invite_code", `BOXX-${readableCode(6)}`);
   revalidatePath("/admin/warteliste");
 }
 

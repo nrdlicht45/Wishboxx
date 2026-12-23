@@ -182,7 +182,7 @@ export default async function WaitlistAdmin({ searchParams }: { searchParams: Pr
           <p className="display text-2xl">{testCode()}</p>
           <p className="muted break-all text-sm">Oder direkt als Link: {appUrl()}/einladung?code={testCode()}</p>
           <form action={newInviteCode}><button type="submit" className="btn-ghost">Neuer Code</button></form>
-          <p className="muted text-sm">Mit einem neuen Code gilt der alte nicht mehr. Wer schon eine Kiste hat, behält den Zugang.</p>
+          <p className="muted text-sm">Mit einem neuen Code gilt der alte nicht mehr. Wer schon eine Boxx hat, behält den Zugang.</p>
         </section>
       </div>
 

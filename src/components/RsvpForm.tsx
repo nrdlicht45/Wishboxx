@@ -95,7 +95,7 @@ export function RsvpForm({
           <input className="input" id="rs-email" name="guest_email" type="email" inputMode="email" autoComplete="email"
             defaultValue={existing?.guest_email ?? ""} placeholder="Deine E-Mail" aria-describedby="rs-email-hint" />
           <p id="rs-email-hint" className="muted mt-1 text-sm">
-            Kommt automatisch 7 und 2 Tage vorher, mit Termin und Link zur Kiste. Danach löschen wir die Adresse.
+            Kommt automatisch 7 und 2 Tage vorher, mit Termin und Link zur Wishboxx. Danach löschen wir die Adresse.
           </p>
         </div>
       )}

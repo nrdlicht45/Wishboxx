@@ -53,7 +53,7 @@ export function readableCode(length: number): string {
   return Array.from({ length }, () => abc[crypto.randomInt(abc.length)]).join("");
 }
 export function testCode(): string {
-  if (!getSetting("invite_code")) setSetting("invite_code", `KISTE-${readableCode(6)}`);
+  if (!getSetting("invite_code")) setSetting("invite_code", `BOXX-${readableCode(6)}`);
   return getSetting("invite_code");
 }
 
@@ -104,7 +104,7 @@ export async function sendInvite(id: number): Promise<boolean> {
   const ok = await sendMail(
     e.email,
     "Du bist dran: deine Einladung zu Wishboxx",
-    `Hallo!\n\nDein Platz bei Wishboxx ist frei. Pack jetzt eure erste Kiste, das dauert etwa eine Minute:\n${appUrl()}/einladung?code=${code}\n\n` +
+    `Hallo!\n\nDein Platz bei Wishboxx ist frei. Pack jetzt eure erste Boxx, das dauert etwa eine Minute:\n${appUrl()}/einladung?code=${code}\n\n` +
       `Der Link ist nur für dich.\n\nKeine Mails mehr: ${appUrl()}/warteliste/${e.token}\n\nDein Wishboxx-Team`,
   );
   if (ok) db.prepare("UPDATE waitlist SET invite_token = ?, invited_at = datetime('now') WHERE id = ?").run(code, id);

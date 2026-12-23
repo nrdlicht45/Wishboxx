@@ -53,7 +53,7 @@ async function remindOwners(): Promise<number> {
   return sent;
 }
 
-/** Gäste, die zugesagt und ihre E-Mail angegeben haben: 7 und 2 Tage vorher an Feier und Kiste erinnern. */
+/** Gäste, die zugesagt und ihre E-Mail angegeben haben: 7 und 2 Tage vorher an Feier und Wishboxx erinnern. */
 async function remindRsvps(): Promise<number> {
   const db = getDb();
   // Nach dem Fest wird die Adresse nicht mehr gebraucht
@@ -91,7 +91,7 @@ async function remindRsvps(): Promise<number> {
       `Hallo ${v.guest_name},\n\n„${v.title}“ ist ${when}, und ihr seid dabei!\n\n` +
         `Wann: ${dateDe(v.event_date)}${v.event_time ? `, ${v.event_time} Uhr` : ""}\n` +
         (v.location ? `Wo: ${v.location}\n` : "") +
-        `\nNoch kein Geschenk? Hier geht es zur Kiste:\n${appUrl()}/k/${v.share_token}\n\n` +
+        `\nNoch kein Geschenk? Hier geht es zur Wishboxx:\n${appUrl()}/k/${v.share_token}\n\n` +
         `Keine Erinnerung mehr: ${appUrl()}/erinnerung/${v.token}\n\nDein Wishboxx-Team`,
     );
     if (ok) {
