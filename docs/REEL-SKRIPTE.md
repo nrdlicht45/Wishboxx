@@ -31,7 +31,7 @@ Ziel jedes Reels: Eintrag auf der Warteliste. Erst posten, wenn wishboxx.de läu
 | 0–2 s | Drei Päckchen nebeneinander, Hände reißen das erste auf | „Rate mal, was hier drin ist.“ | Rate mal … |
 | 2–7 s | Schnelle Schnitte: Päckchen eins, zwei, drei. Immer Straßenmalkreide | „Kreide. Noch mal Kreide. Und … Kreide.“ | 1× · 2× · 3× |
 | 7–12 s | Handy in der Hand, Gäste-Ansicht: ein Wunsch steht auf „Schon vergeben“ | „Bei Wishboxx sehen alle Gäste, was schon vergeben ist.“ | Schon vergeben ✓ |
-| 12–16 s | Finger tippt bei einem anderen Wunsch auf „Ich schenke das“ | „Sie suchen sich etwas anderes aus. Ohne App, ohne Konto.“ | Ohne App. Ohne Konto. |
+| 12–16 s | Finger tippt bei einem anderen Wunsch auf „Ich schenke das“ | „Sie suchen sich etwas anderes aus. Und Gäste brauchen dafür keine App und kein Konto.“ | Gäste brauchen keine App |
 | 16–20 s | Drei verschiedene Päckchen, Hand legt das Handy daneben | „Wishboxx startet bald. Trag dich auf der Warteliste ein, Link im Profil.“ | **Nie wieder doppelte Geschenke.** Warteliste: Link im Profil |
 
 **Was du brauchst:** dreimal eine Schachtel in gleicher Größe, Geschenkpapier, einmal Kreide. Es reicht eine Packung, zwischen den Schnitten neu einpacken.
@@ -134,7 +134,7 @@ Ziel jedes Reels: Eintrag auf der Warteliste. Erst posten, wenn wishboxx.de läu
 
 **Beschreibung:**
 > „Ich installier aber keine App!“ Musst du nicht.
-> Gäste öffnen bei Wishboxx nur einen Link und suchen sich etwas aus. Ohne App, ohne Konto. Alle anderen sehen, was schon vergeben ist.
+> Gäste öffnen bei Wishboxx nur einen Link und suchen sich etwas aus. Sie brauchen dafür keine App und kein Konto. Alle anderen sehen, was schon vergeben ist.
 > Wir starten bald: Warteliste über den Link im Profil.
 > Schick das der Person, bei der du immer das Handy einrichtest. 💜
 
@@ -144,6 +144,7 @@ Ziel jedes Reels: Eintrag auf der Warteliste. Erst posten, wenn wishboxx.de läu
 
 ## Bitte nicht versprechen
 
+- **„Ohne App, ohne Konto“ für alle:** gilt nur für Gäste. Eltern sichern ihre Boxx mit ihrer E-Mail, das ist ihr Konto. Immer „Gäste brauchen …“ dazusagen.
 - **„Wishboxx erinnert alle Gäste“:** stimmt nicht. Automatische Erinnerungen bekommen nur Gäste, die ihre E-Mail angegeben haben.
 - **„Kostenlos“, Startdatum oder Nutzerzahlen:** dafür gibt es noch keine Festlegung.
 - **Schon mitmachende Läden:** erst nennen, wenn einer zugesagt hat.

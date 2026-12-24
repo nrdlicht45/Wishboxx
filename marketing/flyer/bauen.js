@@ -175,7 +175,7 @@ const css = (w, h) => `
   .logo{display:flex;align-items:center;gap:.35em}
   .gt{overflow:visible}
   .card{background:#fff;border-radius:6mm}
-  .qrcard h2,.col p{text-wrap:balance}
+  .sub,.qrcard h2,.col p{text-wrap:balance}
   .scene{position:relative;width:93em;height:52em;flex:none;text-align:left}
   .scene>svg{position:absolute}
   .wish{position:absolute;display:flex;align-items:center;gap:2em;width:41em;height:14em;padding:0 2em;background:#fff;border:.35em solid #ebe4f5;border-radius:4em}
