@@ -2,6 +2,7 @@
  * Baut die Druckdateien aus texte.json:
  *   druck/wishboxx-flyer-a6.pdf      (2 Seiten, 105 × 148 mm + 3 mm Beschnitt)
  *   druck/wishboxx-aufsteller-a5.pdf (1 Seite, 148 × 210 mm + 3 mm Beschnitt)
+ *   druck/wishboxx-mini-7x7.pdf      (2 Seiten, 70 × 70 mm + 3 mm Beschnitt)
  * Danach werden QR-Code, Schriften, Farben und Seitengröße in den fertigen PDFs geprüft.
  */
 const fs = require("node:fs");
@@ -76,8 +77,8 @@ function logo(size) {
     <path d="M0 -98C-30 -170 -118 -160 -100 -118C-88 -92 -30 -96 0 -98Z"/><path d="M0 -98C30 -170 118 -160 100 -118C88 -92 30 -96 0 -98Z"/></g></svg>Wishboxx</div>`;
 }
 
-function qr(size) {
-  const q = QRCode.create(T.qrLink, { errorCorrectionLevel: "Q" });
+function qr(size, link = T.qrLink) {
+  const q = QRCode.create(link, { errorCorrectionLevel: "Q" });
   const n = q.modules.size;
   let d = "";
   for (let y = 0; y < n; y++)
@@ -158,6 +159,25 @@ function a5() {
     </section>`;
 }
 
+/** Kleine Boxx mit Bildkacheln, für den 7-×-7-Flyer (Zeichenfläche 60 × 34 mm). */
+function miniScene() {
+  const b = `g${gid++}`;
+  const tile = (n, x, y, r) => `<span class="tile" style="left:${x}mm;top:${y}mm;transform:rotate(${r}deg)">${icon(n, 8, "#a86bff")}</span>`;
+  return `<div class="mscene">${tile("puzzle", 9.5, 2.6, -9)}${tile("kreide", 37.5, 2.6, 9)}${tile("buch", 23.5, -1, 0)}
+    <svg width="60mm" height="34mm" viewBox="0 0 60 34"><defs>${grad(b)}</defs>
+      <rect x="10" y="20" width="40" height="20" fill="url(#${b})"/>
+      <rect x="7" y="14.5" width="46" height="7" rx="2.4" fill="url(#${b})" stroke="#fff" stroke-width=".7"/>
+      <path d="M30 14.8V21.2M30 21.2V40" stroke="#fff" stroke-width="2.4"/></svg></div>`;
+}
+
+function mini() {
+  const M = T.mini;
+  return `<section class="page mini">${logo(6)}<h1>${esc(M.vorne[0])}</h1>${gradText(M.vorne[1], 8.6, 64)}${miniScene()}</section>
+    <section class="page mini"><h2>${esc(M.hinten[0])}</h2>${gradText(M.hinten[1], 5.4, 64)}
+      <div class="card mrow">${qr(27, M.qrLink)}<div><p>${esc(M.text)}</p><p class="go">${esc(M.aufruf)}</p></div></div>
+      <p class="dom">${esc(T.domain)}</p>${imprint}</section>`;
+}
+
 const css = (w, h) => `
   @font-face{font-family:BoxxRund;font-weight:700;src:${font("boxx-rund-700.woff2")}}
   @font-face{font-family:Outfit;font-weight:400;src:${font("outfit-400.woff2")}}
@@ -220,6 +240,16 @@ const css = (w, h) => `
   .a5 .qrcard h2{font-size:19pt;line-height:1.2}
   .a5 .qrcard p{font-size:14pt;line-height:1.3;margin-top:2.5mm}
   .a5 .qrcard .dom{font-size:19pt;margin-top:3.5mm}
+  .mini{padding:${BLEED + 6}mm ${BLEED + 3}mm 0}
+  .mini h1{font-size:8.6mm;line-height:1.15;margin-top:3.5mm;letter-spacing:-.02em}
+  .mini h2{font-size:5.4mm;line-height:1.2}
+  .mscene{position:absolute;left:${BLEED + 5}mm;bottom:0;width:60mm;height:34mm}
+  .mscene>svg{position:absolute;left:0;top:0}
+  .tile{position:absolute;width:13mm;height:13mm;border-radius:3.4mm;background:#fff;border:.35mm solid #ebe4f5;display:flex;align-items:center;justify-content:center}
+  .mrow{display:flex;align-items:center;gap:3mm;text-align:left;width:62mm;padding:3mm;margin-top:1.5mm;border-radius:4.5mm}
+  .mrow p{font-size:8pt;line-height:1.3}.mrow .go{font-weight:600;margin-top:1.5mm}
+  .mini .dom{font-size:11pt;margin-top:1.8mm}
+  .mini .imprint{bottom:${BLEED + 3.5}mm;font-size:5pt}
   .a5 .imprint{bottom:${BLEED + 5}mm;font-size:6.5pt}
 `;
 
@@ -280,7 +310,7 @@ async function toPrint(bytes, w, h, title) {
   return pdf.save({ useObjectStreams: false });
 }
 
-function check(file, pages, w, h) {
+function check(file, pages, w, h, link, qrPage) {
   const info = execFileSync("pdfinfo", ["-box", file]).toString();
   if (+info.match(/Pages:\s+(\d+)/)[1] !== pages) throw new Error(`${file}: falsche Seitenzahl`);
   const [, tx1, ty1, tx2, ty2] = info.match(/TrimBox:\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/).map(Number);
@@ -290,20 +320,21 @@ function check(file, pages, w, h) {
   const raw = fs.readFileSync(file).toString("latin1");
   if (raw.includes("/DeviceRGB") || /\/Subtype\s*\/Image/.test(raw)) throw new Error(`${file}: enthält noch Bildschirmfarben oder Pixelbilder`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "flyer-"));
-  execFileSync("pdftoppm", ["-r", "200", "-f", "1", "-l", "1", "-png", "-singlefile", file, path.join(tmp, "p")]);
+  execFileSync("pdftoppm", ["-r", "200", "-f", String(qrPage), "-l", String(qrPage), "-png", "-singlefile", file, path.join(tmp, "p")]);
   const img = PNG.sync.read(fs.readFileSync(path.join(tmp, "p.png")));
   fs.rmSync(tmp, { recursive: true });
   const code = jsQR(new Uint8ClampedArray(img.data), img.width, img.height);
-  if (code?.data !== T.qrLink) throw new Error(`${file}: QR-Code liest „${code?.data}“`);
+  if (code?.data !== link) throw new Error(`${file}: QR-Code liest „${code?.data}“`);
   console.log(`${path.basename(file)}: ${pages} Seite(n), Endformat ${w} × ${h} mm, Schriften eingebettet, QR-Code führt zu ${code.data}`);
 }
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
-  for (const [name, body, pages, w, h, title] of [
+  for (const [name, body, pages, w, h, title, link = T.qrLink, qrPage = 1] of [
     ["wishboxx-flyer-a6", a6(), 2, 105, 148, "Wishboxx Flyer A6"],
     ["wishboxx-aufsteller-a5", a5(), 1, 148, 210, "Wishboxx Aufsteller A5"],
+    ["wishboxx-mini-7x7", mini(), 2, 70, 70, "Wishboxx Mini-Flyer 7 × 7 cm", T.mini.qrLink, 2],
   ]) {
     const page = await browser.newPage();
     await page.setContent(`<!doctype html><html lang="de"><meta charset="utf-8"><title>${title}</title><style>${css(w, h)}</style><body>${body}</body></html>`);
@@ -311,7 +342,7 @@ function check(file, pages, w, h) {
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
     const file = path.join(OUT, `${name}.pdf`);
     fs.writeFileSync(file, await toPrint(pdf, w, h, title));
-    check(file, pages, w, h);
+    check(file, pages, w, h, link, qrPage);
   }
   await browser.close();
   if (T.impressum.includes("PLATZHALTER")) console.log("Achtung: Das Impressum ist noch ein Platzhalter. So nicht drucken.");

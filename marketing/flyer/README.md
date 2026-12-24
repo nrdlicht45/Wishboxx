@@ -6,8 +6,9 @@
 |---|---|
 | `druck/wishboxx-flyer-a6.pdf` | A6 hoch, 2 Seiten (vorne/hinten), zum Mitnehmen |
 | `druck/wishboxx-aufsteller-a5.pdf` | A5 hoch, 1 Seite, für einen Aufsteller aus Acryl |
+| `druck/wishboxx-mini-7x7.pdf` | 7 × 7 cm, 2 Seiten, zum Einlegen in Geburtstagskisten (nur mit Erlaubnis des Ladens), eigener QR-Link `?q=kiste` |
 
-Beide mit 3 mm Beschnitt rundum, Druckfarben (CMYK), eingebetteten Schriften, ohne Schnittmarken.
+Alle mit 3 mm Beschnitt rundum, Druckfarben (CMYK), eingebetteten Schriften, ohne Schnittmarken.
 Auf Papier wirken Blau und Violett etwas ruhiger als am Bildschirm.
 
 ## Text, Domain oder Impressum ändern

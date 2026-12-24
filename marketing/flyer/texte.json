@@ -26,5 +26,12 @@
     "Meldet dir aktiv, was sich tut"
   ],
   "rueckseiteAufruf": "QR-Code vorne scannen und auf die Warteliste:",
-  "impressum": "[PLATZHALTER IMPRESSUM: Name · Straße Nr. · PLZ Ort · E-Mail]"
+  "impressum": "[PLATZHALTER IMPRESSUM: Name · Straße Nr. · PLZ Ort · E-Mail]",
+  "mini": {
+    "qrLink": "https://wishboxx.de/?q=kiste",
+    "vorne": ["Und wann", "feiert ihr?"],
+    "hinten": ["Die Geburtstagskiste", "fürs Handy."],
+    "text": "Wünsche, Gästeliste, Zu- und Absagen im Blick.",
+    "aufruf": "Startet bald. Jetzt auf die Warteliste!"
+  }
 }
