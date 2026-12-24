@@ -8,7 +8,7 @@ Ziel jedes Reels: Eintrag auf der Warteliste. Erst posten, wenn wishboxx.de läu
 | 2 | „Was wünscht sie sich denn?“ | Alle Wünsche. Alle Feste. Kopf frei. | ca. 25 s |
 | 3 | Die Kiste aus dem Laden, nur im Handy | Die Geburtstagskiste fürs Handy. | ca. 25 s |
 | 4 | „Mama, das wünsch ich mir!“ | Alle Wünsche. Alle Feste. Kopf frei. | ca. 22 s |
-| 5 | Oma will nichts installieren | Nie wieder doppelte Geschenke. | ca. 22 s |
+| 5 | Acht Muffins oder fünfzehn? | Die Geburtstagskiste fürs Handy. | ca. 24 s |
 
 ## Gilt für alle
 
@@ -31,7 +31,7 @@ Ziel jedes Reels: Eintrag auf der Warteliste. Erst posten, wenn wishboxx.de läu
 | 0–2 s | Drei Päckchen nebeneinander, Hände reißen das erste auf | „Rate mal, was hier drin ist.“ | Rate mal … |
 | 2–7 s | Schnelle Schnitte: Päckchen eins, zwei, drei. Immer Straßenmalkreide | „Kreide. Noch mal Kreide. Und … Kreide.“ | 1× · 2× · 3× |
 | 7–12 s | Handy in der Hand, Gäste-Ansicht: ein Wunsch steht auf „Schon vergeben“ | „Bei Wishboxx sehen alle Gäste, was schon vergeben ist.“ | Schon vergeben ✓ |
-| 12–16 s | Finger tippt bei einem anderen Wunsch auf „Ich schenke das“ | „Sie suchen sich etwas anderes aus. Und Gäste brauchen dafür keine App und kein Konto.“ | Gäste brauchen keine App |
+| 12–16 s | Finger tippt bei einem anderen Wunsch auf „Ich schenke das“ | „Also sucht sich jeder etwas anderes aus. Und du musst nichts absprechen.“ | Nichts mehr absprechen |
 | 16–20 s | Drei verschiedene Päckchen, Hand legt das Handy daneben | „Wishboxx startet bald. Trag dich auf der Warteliste ein, Link im Profil.“ | **Nie wieder doppelte Geschenke.** Warteliste: Link im Profil |
 
 **Was du brauchst:** dreimal eine Schachtel in gleicher Größe, Geschenkpapier, einmal Kreide. Es reicht eine Packung, zwischen den Schnitten neu einpacken.
@@ -118,27 +118,27 @@ Ziel jedes Reels: Eintrag auf der Warteliste. Erst posten, wenn wishboxx.de läu
 
 ---
 
-## Reel 5: Oma will nichts installieren
+## Reel 5: Acht Muffins oder fünfzehn?
 
-**Aufhänger:** Der Satz, den jede Familie kennt.
+**Aufhänger:** Morgen ist die Feier, und niemand weiß, wie viele Kinder kommen.
 
 | Zeit | Was man sieht | Gesprochen | Text im Bild |
 |---|---|---|---|
-| 0–2 s | Hände mit Lesebrille und Handy | „Ich installier aber keine neue App!“ | „Ich installier aber keine App!“ |
-| 2–6 s | Dieselben Hände tippen auf einen Link | „Musst du auch nicht, Oma. Tipp einfach auf den Link.“ | Einfach auf den Link tippen |
-| 6–14 s | Gäste-Ansicht: scrollen, „Ich schenke das“, Name eingeben, fertig | „Etwas aussuchen, Namen eintippen, fertig.“ | 1. Aussuchen 2. Name 3. Fertig |
-| 14–18 s | Zweites Handy: derselbe Wunsch steht auf „Schon vergeben“ | „Und Tante Anna sieht: Das ist schon weg.“ | Schon vergeben ✓ |
-| 18–22 s | Zwei verschiedene Päckchen nebeneinander | „Wishboxx startet bald. Trag dich auf der Warteliste ein, Link im Profil.“ | **Nie wieder doppelte Geschenke.** Warteliste: Link im Profil |
+| 0–2 s | Hände stellen Muffinförmchen aufs Blech und halten inne | „Back ich jetzt acht oder fünfzehn?“ | 8 oder 15? 🧁 |
+| 2–8 s | Zettel mit durchgestrichenen Namen und Fragezeichen, Förmchen rein, Förmchen raus | „Ben kommt. Mia vielleicht. Und von den anderen hab ich nichts gehört.“ | Ben ✓ · Mia ? · Emil ??? |
+| 8–16 s | App: „Gäste & Zusagen“ mit den farbigen Feldern, dann die Gästeliste | „Bei Wishboxx sagen die Gäste über den Link zu oder ab. Du siehst, wie viele Kinder kommen und wer noch fehlt.“ | Wer kommt? Wer fehlt noch? |
+| 16–19 s | Finger tippt auf „Erinnerung per WhatsApp“ | „Und fragst mit einem Tipp nach.“ | Kurz nachfragen ✓ |
+| 19–24 s | Fertige Muffins, Hand stellt den letzten dazu | „Wishboxx startet bald. Komm auf die Warteliste, Link im Profil.“ | **Die Geburtstagskiste fürs Handy.** Mit Gästeliste. Warteliste: Link im Profil |
 
-**Was du brauchst:** Lesebrille, zwei Handys oder zwei Aufnahmen nacheinander. Es dürfen deine eigenen Hände sein.
+**Was du brauchst:** Muffinblech, Förmchen, Zettel und Stift. Nur ausgedachte Namen aufschreiben.
 
 **Beschreibung:**
-> „Ich installier aber keine App!“ Musst du nicht.
-> Gäste öffnen bei Wishboxx nur einen Link und suchen sich etwas aus. Sie brauchen dafür keine App und kein Konto. Alle anderen sehen, was schon vergeben ist.
+> Das Schwierigste am Kindergeburtstag? Herausfinden, wer kommt.
+> Bei Wishboxx sagen die Gäste über denselben Link zu oder ab, über den sie auch ein Geschenk aussuchen. Du siehst, wer noch fehlt, und fragst per WhatsApp nach.
 > Wir starten bald: Warteliste über den Link im Profil.
-> Schick das der Person, bei der du immer das Handy einrichtest. 💜
+> Backst du auch immer zu viel?
 
-**Hashtags:** #oma #großeltern #kindergeburtstag #geschenkefürkinder #familienleben
+**Hashtags:** #kindergeburtstag #kindergeburtstagplanen #mamaalltag #muffins #familienleben
 
 ---
 
