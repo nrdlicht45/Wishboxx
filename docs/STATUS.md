@@ -26,7 +26,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 | Video | Fertig | Gepostet am | Aufrufe (7 Tage) | BOXX | Monat genannt | Test zugesagt |
 |---|---|---|---|---|---|---|
-| Teaser 1: dreimal Kreide | ✅ | | | | | |
+| Teaser 1: alle schenken Kreide | ✅ | | | | | |
 | Teaser 2: Wer kommt? | ✅ | | | | | |
 | Teaser 3: Es macht „pling“ | ✅ | | | | | |
 | Auflösung: Reel 1 | ✅ | | | | | |

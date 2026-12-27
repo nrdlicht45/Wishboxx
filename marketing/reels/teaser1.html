@@ -11,7 +11,7 @@
 .r{position:absolute;border:9px solid #f45fb0;border-radius:60px;opacity:0}
 #end{text-align:center}#end svg{position:absolute;left:405px;top:340px;width:270px;height:270px;border-radius:66px;box-shadow:0 24px 60px #7850aa55}
 .p{position:absolute;left:130px;right:130px;top:1130px;padding:44px 30px;border-radius:70px;color:#fff;background:linear-gradient(150deg,#3767d6,#7a45d0 55%,#c8378a);font:700 70px/1.2 O}
-</style><body>
+.m{position:absolute;padding:30px 42px;border-radius:44px;background:#fff;font:500 50px/1.2 O;box-shadow:0 12px 34px #7850aa22;white-space:nowrap;opacity:0}.m.o{background:#e6dbff}</style><body>
 <div class="s" id="A"></div>
 <div class="s" id="P"><div id="glow" style="position:absolute;left:40px;top:560px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(#fff6cf 0,#ffe08acc 25%,#ffd1ec66 50%,#fff0 70%)"></div>
 <div id="big" style="position:absolute;left:250px;top:760px;width:580px;height:660px"><svg style="position:absolute;overflow:visible" width="580" height="660" viewBox="0 0 290 330"><defs><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".5" stop-color="#A86BFF"/><stop offset="1" stop-color="#F45FB0"/></linearGradient></defs><rect x="20" y="96" width="250" height="40" rx="10" fill="#fff3b8"/><rect x="15" y="113" width="260" height="217" rx="24" fill="url(#v)"/><rect x="123" y="113" width="44" height="217" fill="#ffffffcc"/></svg>
@@ -22,22 +22,22 @@
 <div class="p">Kommentier BOXX<div style="font:500 46px/1.3 O;margin-top:8px">und erfahr es zuerst</div></div></div>
 <div id="T"></div>
 <script>
-const col=[['#4f8bff','#dbe7ff'],['#a86bff','#eee2ff'],['#f45fb0','#ffe0f1']],chalk=['#f45fb0','#4f8bff','#ffc94d','#43c59e','#a86bff'];
-A.innerHTML=col.map(([c,l],i)=>`<div class="b" id="b${i}" style="left:${70+i*325}px"><svg id="k${i}" width="290" height="330" viewBox="0 0 290 330">${chalk.map((x,j)=>`<rect x="${55+j*38}" y="${10+(j%2)*14}" width="30" height="170" rx="10" fill="${x}"/><rect x="${55+j*38}" y="${10+(j%2)*14}" width="30" height="16" rx="8" fill="#fff8"/>`).join('')}<rect x="42" y="105" width="206" height="125" rx="16" fill="#fff" stroke="#ebe4f5" stroke-width="3"/><text x="145" y="181" text-anchor="middle" font-family="O" font-weight="700" font-size="44" fill="#2a2140">Kreide</text></svg>
-<svg width="290" height="330" viewBox="0 0 290 330"><rect x="15" y="95" width="260" height="235" rx="24" fill="${c}"/><rect x="123" y="95" width="44" height="235" fill="${l}"/></svg>
-<svg id="d${i}" width="290" height="330" viewBox="0 0 290 330"><path d="M145 48C115-22 27-12 45 30 57 56 115 50 145 48ZM145 48C175-22 263-12 245 30 233 56 175 50 145 48Z" fill="none" stroke="${c}" stroke-width="20" stroke-linejoin="round"/><rect y="45" width="290" height="68" rx="20" fill="${c}"/><rect x="123" y="45" width="44" height="68" fill="${l}"/></svg><div class="n" id="n${i}">${i+1}×</div></div>`).join('');
-const txt=[[0,2.4,'Rate mal, was<br>hier drin ist.'],[2.4,3.9,'Kreide.'],[3.9,5.4,'Noch mal Kreide.'],[5.4,7.6,'Und&nbsp;…<br><span class="g">Kreide.</span>'],[7.8,9.9,'Nächstes Mal<br><span class="g">nicht.</span>'],[9.9,13,'Wir packen da<br>gerade <span class="g">was ein.</span>']];
+const M=[['Oma','Hab schon ein Geschenk: Kreide! 🎁',90,580,-1.5,-.3],['Tante Ida','Rate mal … Kreide! 😍',400,790,1.5,2.3],['Bens Mama','Wir bringen Kreide mit 🎨',110,1000,-1.2,4.1]];
+const cc=['#f45fb0','#4f8bff','#ffc94d','#43c59e','#a86bff'],K=[];
+// drei Schachteln zu den Nachrichten, danach stapelt es sich von unten nach oben
+[[150,1500,.8],[430,1520,3.1],[710,1500,4.9]].forEach(k=>K.push(k));
+for(let r=0;r<5;r++)for(let c=0;c<5;c++)K.push([-40+c*225+(r%2)*70,1640-r*205-(c*37%50),5.7+(r*5+(c*3%5))*.055]);
+A.innerHTML=M.map(([n,x,l,o],i)=>`<div class="m ${i%2?'o':''}" style="left:${l}px;top:${o}px"><b style="display:block;font:600 36px/1.3 O;color:#7a45d0">${n}</b>${x}</div>`).join('')+K.map(([x,y])=>`<svg class="k" style="position:absolute;left:${x}px;top:${y}px;overflow:visible" width="230" height="250" viewBox="0 0 230 250">${cc.map((f,j)=>`<rect x="${20+j*40}" y="${4+(j%2)*16}" width="32" height="140" rx="11" fill="${f}"/><rect x="${20+j*40}" y="${4+(j%2)*16}" width="32" height="17" rx="8" fill="#fff8"/>`).join('')}<rect x="6" y="88" width="218" height="150" rx="20" fill="#fff" stroke="#e2d7f3" stroke-width="4"/><text x="115" y="180" text-anchor="middle" font-family="O" font-weight="700" font-size="50" fill="#2a2140">Kreide</text></svg>`).join('');
+const txt=[[0,2.3,'Was schenkt ihr<br><span class="g">zum Geburtstag?</span>'],[2.3,4.1,'Tante Ida<br>schenkt auch Kreide.'],[4.1,5.6,'Und Bens Mama<br>auch.'],[5.6,7.5,'<span class="g">Hilfe.</span>'],[7.8,9.9,'Nächstes Mal<br><span class="g">nicht.</span>'],[9.9,13,'Wir packen da<br>gerade <span class="g">was ein.</span>']];
 T.innerHTML=txt.map(x=>`<div class="h">${x[2]}</div>`).join('');const H=[...T.children];
 const cl=x=>Math.max(0,Math.min(1,x)),ea=x=>1-(1-cl(x))**3,io=x=>(x=cl(x),x*x*(3-2*x)),bk=x=>(x=cl(x),1+2.7*(x-1)**3+1.7*(x-1)**2),$=i=>document.getElementById(i);
 window.DUR=16.5;window.render=t=>{
  txt.forEach(([a,b],i)=>{const f=i?cl((t-a)/.22):1;H[i].style.opacity=f*(1-cl((t-b+.12)/.12));H[i].style.transform=`translateY(${(1-(i?ea((t-a)/.35):1))*50}px)`;});
- A.style.opacity=1-cl((t-7.4)/.25);
- for(let i=0;i<3;i++){const o=t-(2.4+i*1.5),e=.45+.55*bk((t+.25-i*.14)/.5);
-  const wob=o<0&&o>-.5?Math.sin(t*45)*4:Math.sin(t*3+i)*1.2;
-  $('b'+i).style.transform=`scale(${e}) rotate(${o<0?wob:0}deg)`;
-  const q=ea(o/.5);$('d'+i).style.transform=`translate(${q*70}px,${-q*330}px) rotate(${q*38}deg)`;$('d'+i).style.opacity=1-cl((o-.25)/.3);
-  $('k'+i).style.transform=`translateY(${120-bk((o-.08)/.5)*160}px)`;$('k'+i).style.opacity=o>0?1:0;
-  $('n'+i).style.opacity=cl(o/.2);$('n'+i).style.transform=`scale(${bk(o/.4)})`}
+ A.style.opacity=1;
+ M.forEach(([,,l,o,r,a],i)=>{const e=A.children[i],k=bk((t-a)/.4),q=io((t-7.2)/.5);e.style.opacity=cl((t-a)/.15)*(1-cl((q-.7)/.3));
+  e.style.transform=`translate(${q*(540-l-e.offsetWidth/2)}px,${q*(1060-o)+Math.sin(t*2+i)*4}px) rotate(${r}deg) scale(${k*(1-.85*q)})`});
+ K.forEach(([x,y,a],i)=>{const e=A.children[M.length+i],f=cl((t-a)/.42),b=f<.72?(f/.72)**2:1-.07*Math.sin((f-.72)/.28*Math.PI),q=io((t-7.15-(i%7)*.03)/.55),rot=((i*47)%17-8);
+  e.style.opacity=t<a?0:1-cl((q-.75)/.25);e.style.transform=`translate(${q*(425-x)}px,${(b-1)*(y+300)+q*(960-y)}px) rotate(${rot*(1-q)}deg) scale(${1-.85*q})`});
  P.style.opacity=cl((t-7.6)/.25)*(1-cl((t-12.9)/.25));const a=ea((t-10.3)/.8),sh=t>9.4?Math.sin(t*38)*Math.exp(-((t*1.25)%1)*4)*3:0;
  big.style.transform=`translateY(${(1-bk((t-7.6)/.55))*500}px) rotate(${sh}deg)`;
  lid.style.transform=`translateY(${-a*34-a*8*Math.sin(t*6)}px) rotate(${-a*4}deg)`;glow.style.opacity=a;glow.style.transform=`scale(${.7+.3*a+.04*Math.sin(t*5)})`;
