@@ -15,16 +15,16 @@ funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll 
 2. **Auflösung:** `marketing/reels/reel1.mp4` (fertig), etwa zwei Wochen später. Die Skripte unten sind die Auflösungs-Fassungen.
 
 **Beschreibung Teaser 1:**
-> Einmal Kreide ist super. Dreimal ist … viel Kreide. 😅
-> Wir packen gerade etwas für Kindergeburtstage. Kommentier **BOXX**, dann erfährst du es zuerst.
+> Ein Dino ist super. Drei sind … eine Herde. 😅🦕
+> Wir packen gerade etwas für Kindergeburtstage. Kommentiere **BOXX**, dann erfährst du es zuerst.
 
 **Beschreibung Teaser 2:**
 > Ben kommt. Mia vielleicht. Und von Emil hast du nichts gehört. 🤷‍♀️
-> Wir packen gerade etwas, damit du vor der Feier den Überblick hast. Kommentier **BOXX**, dann erfährst du es zuerst.
+> Wir packen gerade etwas, damit du vor der Feier den Überblick hast. Kommentiere **BOXX**, dann erfährst du es zuerst.
 
 **Beschreibung Teaser 3:**
 > Noch eine Woche. Wer kommt, wer hat abgesagt, was wird geschenkt? 🎁
-> Was in der Nachricht steht? Kommentier **BOXX**, dann verraten wir es dir.
+> Was in der Nachricht steht? Kommentiere **BOXX**, dann verraten wir es dir.
 
 **Antwort, wenn jemand nach der Nachricht aus Teaser 3 fragt:**
 > Eine Woche vor der Feier bekommst du einen kurzen Stand aufs Handy: wer zugesagt hat, wer abgesagt hat, wer noch fehlt und welche Geschenke schon vergeben sind. Willst du dich überraschen lassen, bleiben die Geschenke geheim.
@@ -64,14 +64,14 @@ Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche
 | 2–7 s | Schnelle Schnitte: Päckchen eins, zwei, drei. Immer Straßenmalkreide | „Kreide. Noch mal Kreide. Und … Kreide.“ | 1× · 2× · 3× |
 | 7–12 s | Handy in der Hand, Gäste-Ansicht: ein Wunsch steht auf „Schon vergeben“ | „Bei Wishboxx sehen alle Gäste, was schon vergeben ist.“ | Schon vergeben ✓ |
 | 12–16 s | Finger tippt bei einem anderen Wunsch auf „Ich schenke das“ | „Also sucht sich jeder etwas anderes aus. Und du musst nichts absprechen.“ | Nichts mehr absprechen |
-| 16–20 s | Drei verschiedene Päckchen, Hand legt das Handy daneben | „Wishboxx entsteht gerade. Kommentier BOXX, wenn du Testfamilie werden willst.“ | **Nie wieder doppelte Geschenke.** Kommentier BOXX |
+| 16–20 s | Drei verschiedene Päckchen, Hand legt das Handy daneben | „Wishboxx entsteht gerade. Kommentiere BOXX, wenn du Testfamilie werden willst.“ | **Nie wieder doppelte Geschenke.** Kommentiere BOXX |
 
 **Was du brauchst:** dreimal eine Schachtel in gleicher Größe, Geschenkpapier, einmal Kreide. Es reicht eine Packung, zwischen den Schnitten neu einpacken.
 
 **Beschreibung:**
 > Einmal Kreide ist super. Dreimal ist … viel Kreide. 😅
 > Mit Wishboxx packst du die Wünsche deines Kindes in eine Boxx, und die Gäste suchen sich per Link etwas aus. Was vergeben ist, sehen alle.
-> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentier **BOXX**, dann schreiben wir dir.
+> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentiere **BOXX**, dann schreiben wir dir.
 
 **Hashtags:** #kindergeburtstag #geschenkideenkinder #mamaalltag #lebenmitkindern #wunschliste
 
@@ -87,14 +87,14 @@ Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche
 | 2–9 s | Du rührst Teig oder räumst auf, Nachrichten ploppen als Text auf | „Was wünscht sie sich? Was darf’s kosten? Wann geht’s los? Und wer kommt eigentlich?“ | „Was wünscht sie sich denn?“ · „Wie viel gibt man da so?“ · „Wann noch mal?“ |
 | 9–13 s | Du legst das Handy mit dem Bildschirm nach unten, atmest aus (nur Hände oder Rücken) | „Und du sollst das alles im Kopf haben.“ | Alles in deinem Kopf |
 | 13–20 s | Gäste-Ansicht: Datum, Uhrzeit, Budget, Wünsche. Dann „Wir kommen“ | „Mit Wishboxx schickst du einen Link. Da steht alles drin, und die Gäste sagen gleich zu oder ab.“ | Ein Link: Wünsche · Budget · Zusagen |
-| 20–25 s | Tasse in der Hand, Handy liegt ruhig daneben | „Wishboxx entsteht gerade. Kommentier BOXX, wenn du es mit uns testen willst.“ | **Alle Wünsche. Alle Feste. Kopf frei.** Kommentier BOXX |
+| 20–25 s | Tasse in der Hand, Handy liegt ruhig daneben | „Wishboxx entsteht gerade. Kommentiere BOXX, wenn du es mit uns testen willst.“ | **Alle Wünsche. Alle Feste. Kopf frei.** Kommentiere BOXX |
 
 **Was du brauchst:** Küche, Tasse, Handy. Die Nachrichten als Text im Schnittprogramm einfügen, keine echten Chats abfilmen.
 
 **Beschreibung:**
 > Der Kuchen ist nicht das Anstrengende. Es sind die vielen Fragen vorher.
 > Wishboxx packt Wünsche, Budget, Uhrzeit und Zusagen hinter einen einzigen Link.
-> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentier **BOXX**, dann schreiben wir dir.
+> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentiere **BOXX**, dann schreiben wir dir.
 
 **Hashtags:** #mentalload #kindergeburtstag #mamaalltag #kindergeburtstagplanen #elternsein
 
@@ -110,14 +110,14 @@ Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche
 | 2–8 s | Kinderhände legen Dinge hinein: Buch, Springseil, Kreide | „Das Kind packt seine Wünsche rein, und die Gäste suchen sich etwas aus.“ | Kind packt ein, Gäste suchen aus |
 | 8–11 s | Hand hält das Handy über die Kiste, Schnitt auf den Bildschirm | „Genau das bauen wir gerade fürs Handy.“ | Entsteht gerade fürs Handy |
 | 11–20 s | Boxx in der App: Wunsch eintippen, dann ein Wunsch mit „im Laden“, dann „Teilen“ | „Du packst die Wünsche in eine Boxx und teilst den Link. Auch Wünsche aus dem Laden um die Ecke passen rein.“ | Boxx packen → Link teilen |
-| 20–25 s | Deckel auf den Karton, Handy obendrauf | „Wishboxx sucht Testfamilien. Kommentier einfach BOXX.“ | **Die Geburtstagskiste fürs Handy.** Kommentier BOXX |
+| 20–25 s | Deckel auf den Karton, Handy obendrauf | „Wishboxx sucht Testfamilien. Kommentiere einfach BOXX.“ | **Die Geburtstagskiste fürs Handy.** Kommentiere BOXX |
 
 **Was du brauchst:** Karton, Zettel, drei neutrale Kleinigkeiten. Zu Hause filmen. Im Laden nur, wenn der Laden es erlaubt.
 
 **Beschreibung:**
 > Die Geburtstagskiste im Spielzeugladen ist eine richtig schöne Idee. Wir bringen sie aufs Handy.
 > Wünsche einpacken, Link teilen, Gäste suchen aus. Wünsche aus deinem Lieblingsladen kannst du als „im Laden“ markieren.
-> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentier **BOXX**, dann schreiben wir dir.
+> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentiere **BOXX**, dann schreiben wir dir.
 
 **Hashtags:** #geburtstagskiste #kindergeburtstag #spielzeugladen #geschenkideenkinder #familienleben
 
@@ -133,14 +133,14 @@ Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche
 | 2–7 s | Schnitte: Zähneputzen, Schuhe binden, Wäschekorb | „Beim Zähneputzen. Beim Schuheanziehen. Immer dann, wenn du keine Hand frei hast.“ | Dienstag, 7:42 Uhr |
 | 7–11 s | Du starrst auf einen leeren Notizzettel | „Und wenn Oma fragt, was sie sich wünscht? Nichts. Alles weg.“ | „Ähm …“ |
 | 11–17 s | Kinderprofil in der App, eine Idee auf den Merkzettel tippen | „Bei Wishboxx kommt der Wunsch auf den Merkzettel. Fürs nächste Fest ist er noch da.“ | Gemerkt ✓ |
-| 17–22 s | Handy in die Tasche, Kinderhand greift deine Hand | „Wishboxx entsteht gerade. Willst du testen? Kommentier BOXX.“ | **Alle Wünsche. Alle Feste. Kopf frei.** Kommentier BOXX |
+| 17–22 s | Handy in die Tasche, Kinderhand greift deine Hand | „Wishboxx entsteht gerade. Willst du testen? Kommentiere BOXX.“ | **Alle Wünsche. Alle Feste. Kopf frei.** Kommentiere BOXX |
 
 **Was du brauchst:** Alltag. Alles aus deiner Sicht filmen, dann ist niemand erkennbar.
 
 **Beschreibung:**
 > Kinder wünschen sich das ganze Jahr etwas. Nur nicht dann, wenn jemand fragt.
 > Wishboxx merkt sich die Wünsche für jedes Kind: Geburtstag, Weihnachten, Ostern, Einschulung.
-> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentier **BOXX**, dann schreiben wir dir.
+> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentiere **BOXX**, dann schreiben wir dir.
 
 **Hashtags:** #mentalload #mamaalltag #kinderwünsche #lebenmitkindern #kindergeburtstag
 
@@ -156,14 +156,14 @@ Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche
 | 2–8 s | Zettel mit durchgestrichenen Namen und Fragezeichen, Förmchen rein, Förmchen raus | „Ben kommt. Mia vielleicht. Und von den anderen hab ich nichts gehört.“ | Ben ✓ · Mia ? · Emil ??? |
 | 8–16 s | App: „Gäste & Zusagen“ mit den farbigen Feldern, dann die Gästeliste | „Bei Wishboxx sagen die Gäste über den Link zu oder ab. Du siehst, wie viele Kinder kommen und wer noch fehlt.“ | Wer kommt? Wer fehlt noch? |
 | 16–19 s | Finger tippt auf „Erinnerung per WhatsApp“ | „Und fragst mit einem Tipp nach.“ | Kurz nachfragen ✓ |
-| 19–24 s | Fertige Muffins, Hand stellt den letzten dazu | „Wishboxx entsteht gerade. Kommentier BOXX und werd Testfamilie.“ | **Die Geburtstagskiste fürs Handy.** Mit Gästeliste. Kommentier BOXX |
+| 19–24 s | Fertige Muffins, Hand stellt den letzten dazu | „Wishboxx entsteht gerade. Kommentiere BOXX und werde Testfamilie.“ | **Die Geburtstagskiste fürs Handy.** Mit Gästeliste. Kommentiere BOXX |
 
 **Was du brauchst:** Muffinblech, Förmchen, Zettel und Stift. Nur ausgedachte Namen aufschreiben.
 
 **Beschreibung:**
 > Das Schwierigste am Kindergeburtstag? Herausfinden, wer kommt.
 > Bei Wishboxx sagen die Gäste über denselben Link zu oder ab, über den sie auch ein Geschenk aussuchen. Du siehst, wer noch fehlt, und fragst per WhatsApp nach.
-> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentier **BOXX**, dann schreiben wir dir.
+> Wishboxx entsteht gerade, und wir suchen Testfamilien. Kommentiere **BOXX**, dann schreiben wir dir.
 
 **Hashtags:** #kindergeburtstag #kindergeburtstagplanen #mamaalltag #muffins #familienleben
 

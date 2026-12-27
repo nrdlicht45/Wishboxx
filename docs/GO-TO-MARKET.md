@@ -98,7 +98,7 @@ Nur wenn der organische Test vielversprechend ist.
 
 ## Nächste Schritte (wenn es weitergeht)
 
-0. **Zuerst der Insta-Test ohne Server** (`docs/INSTA-TEST.md`): Testfamilien über „Kommentier BOXX“ finden. Server und Domain erst ab 10 Zusagen
+0. **Zuerst der Insta-Test ohne Server** (`docs/INSTA-TEST.md`): Testfamilien über „Kommentiere BOXX“ finden. Server und Domain erst ab 10 Zusagen
 1. ✅ **Warteliste in die App einbauen** (`/admin/warteliste`): Schalter „Wartelisten-Modus“, Formular mit Double-Opt-in, Platz-Anzeige, Empfehlungs-Link, Auswertung im Admin-Bereich; Demo bleibt verlinkt
 2. **App bereitstellen** auf einem Server in Deutschland
 3. **Material für Läden**: druckfertiger Flyer/Aufsteller (A6/A5) mit QR-Code als PDF
