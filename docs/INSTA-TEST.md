@@ -3,8 +3,19 @@
 Ziel jedes Reels: Eltern kommentieren **BOXX** und sagen als Testfamilie zu. Dafür braucht es keine Webseite, keinen
 Server und kein Geld. Die Fassung mit Warteliste für später steht in `docs/REEL-SKRIPTE.md` (Branch `claude/reels-und-flyer`).
 
-**Ohne selbst zu drehen:** Reel 1 gibt es als fertige Animation (`marketing/reels/reel1.mp4`, ohne Ton). Beim Hochladen in
-Instagram Musik wählen, die für geschäftliche Konten freigegeben ist. Neu bauen: `node marketing/reels/bauen.js reel1`.
+## Erst teasern, dann auflösen
+
+Verraten: das Problem und dass es um Kindergeburtstage geht. Noch nicht verraten: dass es eine App ist und wie sie
+funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll schadet: Eltern müssen sofort merken, dass sie gemeint sind.
+
+1. **Teaser:** `marketing/reels/teaser1.mp4` (fertig). Weitere Teaser nehmen je ein anderes Problem und enden gleich.
+2. **Auflösung:** `marketing/reels/reel1.mp4` (fertig), etwa zwei Wochen später. Die Skripte unten sind die Auflösungs-Fassungen.
+
+**Beschreibung zum Teaser:**
+> Einmal Kreide ist super. Dreimal ist … viel Kreide. 😅
+> Wir packen gerade etwas für Kindergeburtstage. Kommentier **BOXX**, dann erfährst du es zuerst.
+
+Beide Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche Konten freigegeben ist. Neu bauen: `node marketing/reels/bauen.js teaser1`.
 
 | Nr. | Thema | Werbespruch | Länge |
 |---|---|---|---|
@@ -159,7 +170,7 @@ Immer von Hand schicken und die Antwort abwarten, bevor die nächste kommt. **[K
 > Schön, dass du dabei sein willst! 🎁 Ich hab dir geschrieben. Schau auch bei den Nachrichtenanfragen.
 
 **2. Erste Nachricht**
-> Hallo! Danke für dein BOXX 😊 Wishboxx entsteht gerade, deshalb kannst du es noch nicht nutzen. Ich möchte es mit echten Familien bauen. Zwei kurze Fragen: In welchem Monat ist bei euch der nächste Kindergeburtstag? Und was nervt dich beim Planen am meisten?
+> Hallo! Danke für dein BOXX 😊 Hier die Auflösung: Wishboxx ist eine Wunschliste fürs Handy. Du sammelst die Wünsche deines Kindes, die Gäste suchen sich per Link etwas aus, und alle sehen, was schon vergeben ist. Es entsteht gerade, deshalb kannst du es noch nicht nutzen. Ich möchte es mit echten Familien bauen. Zwei kurze Fragen: In welchem Monat ist bei euch der nächste Kindergeburtstag? Und was nervt dich beim Planen am meisten?
 
 **3. Wenn sie antworten**
 > Danke dir, das hilft mir sehr! Darf ich mich hier melden, wenn du Wishboxx für den Geburtstag im [Monat] testen kannst? Du legst dann eine Boxx an, schickst sie an deine Gäste und sagst mir ehrlich, was gut war und was nicht.
@@ -188,7 +199,7 @@ Pro Reel mitschreiben, jeweils 7 Tage nach dem Posten:
 | 4 | | | | |
 | 5 | | | | |
 
-**Es zählt die letzte Spalte.** Freunde und Familie nicht mitzählen, jede Familie nur einmal.
+**Es zählt die letzte Spalte**, beim Teaser erst recht: BOXX kommentieren viele aus Neugier. Erst die Zusage nach der Auflösung zeigt echtes Interesse. Freunde und Familie nicht mitzählen, jede Familie nur einmal.
 
 Die Grenzen sind Bauchwerte, keine Statistik. Vor dem Start festlegen und dann nicht mehr verschieben:
 

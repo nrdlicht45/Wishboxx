@@ -1,0 +1,45 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><style>
+@font-face{font-family:O;src:url(../../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:C;src:url(../../node_modules/@fontsource-variable/comfortaa/files/comfortaa-latin-wght-normal.woff2);font-weight:300 700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:O;color:#2a2140;background:linear-gradient(160deg,#fde7f4,#f1ebff 45%,#ddf2ff)}
+.s{position:absolute;inset:0;opacity:0}.h{position:absolute;left:90px;right:130px;top:270px;text-align:center;font:700 84px/1.14 C;opacity:0}
+.g{background:linear-gradient(90deg,#4f8bff,#a86bff 50%,#f45fb0);-webkit-background-clip:text;color:transparent}
+.b{position:absolute;width:290px;height:330px;top:1040px}.b svg{position:absolute;left:0;overflow:visible}
+.n{position:absolute;top:350px;left:0;width:290px;text-align:center;font:700 72px C;color:#c8378a;opacity:0}
+#ph{position:absolute;left:210px;top:570px;width:660px;height:1130px;border-radius:76px;background:#2a2140;padding:20px;box-shadow:0 40px 90px #7850aa55}
+#sc{width:620px;height:1090px;border-radius:58px;overflow:hidden;position:relative}#sc img{width:620px;position:absolute;left:0;top:0}
+.r{position:absolute;border:9px solid #f45fb0;border-radius:60px;opacity:0}
+#end{text-align:center}#end svg{position:absolute;left:405px;top:340px;width:270px;height:270px;border-radius:66px;box-shadow:0 24px 60px #7850aa55}
+.p{position:absolute;left:130px;right:130px;top:1130px;padding:44px 30px;border-radius:70px;color:#fff;background:linear-gradient(150deg,#3767d6,#7a45d0 55%,#c8378a);font:700 70px/1.2 O}
+</style><body>
+<div class="s" id="A"></div>
+<div class="s" id="P"><div id="glow" style="position:absolute;left:40px;top:560px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(#fff6cf 0,#ffe08acc 25%,#ffd1ec66 50%,#fff0 70%)"></div>
+<div id="big" style="position:absolute;left:250px;top:760px;width:580px;height:660px"><svg style="position:absolute;overflow:visible" width="580" height="660" viewBox="0 0 290 330"><defs><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".5" stop-color="#A86BFF"/><stop offset="1" stop-color="#F45FB0"/></linearGradient></defs><rect x="20" y="96" width="250" height="40" rx="10" fill="#fff3b8"/><rect x="15" y="113" width="260" height="217" rx="24" fill="url(#v)"/><rect x="123" y="113" width="44" height="217" fill="#ffffffcc"/></svg>
+<svg id="lid" style="position:absolute;overflow:visible" width="580" height="660" viewBox="0 0 290 330"><path d="M145 48C115-22 27-12 45 30 57 56 115 50 145 48ZM145 48C175-22 263-12 245 30 233 56 175 50 145 48Z" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round"/><rect y="45" width="290" height="70" rx="20" fill="url(#v)"/><rect x="123" y="45" width="44" height="70" fill="#fffc"/></svg></div></div>
+<div class="s" id="end"><svg viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F8BFF"/><stop offset=".5" stop-color="#A86BFF"/><stop offset="1" stop-color="#F45FB0"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><g transform="translate(256 272)" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><rect x="-120" y="-40" width="240" height="160" rx="26"/><rect x="-140" y="-98" width="280" height="58" rx="22"/><path d="M0-98V120M0-98C-30-170-118-160-100-118-88-92-30-96 0-98ZM0-98C30-170 118-160 100-118 88-92 30-96 0-98Z"/></g></svg>
+<div style="position:absolute;left:80px;right:80px;top:700px;font:700 72px/1.25 C"><span class="g" style="font-size:96px">Wishboxx</span><br>Bald wird ausgepackt.</div>
+<div style="position:absolute;left:0;right:0;top:985px;font:500 52px O;color:#6b6282">Für alle, die Kindergeburtstag feiern.</div>
+<div class="p">Kommentier BOXX<div style="font:500 46px/1.3 O;margin-top:8px">und erfahr es zuerst</div></div></div>
+<div id="T"></div>
+<script>
+const col=[['#4f8bff','#dbe7ff'],['#a86bff','#eee2ff'],['#f45fb0','#ffe0f1']],chalk=['#f45fb0','#4f8bff','#ffc94d','#43c59e','#a86bff'];
+A.innerHTML=col.map(([c,l],i)=>`<div class="b" id="b${i}" style="left:${70+i*325}px"><svg id="k${i}" width="290" height="330" viewBox="0 0 290 330">${chalk.map((x,j)=>`<rect x="${55+j*38}" y="${10+(j%2)*14}" width="30" height="170" rx="10" fill="${x}"/><rect x="${55+j*38}" y="${10+(j%2)*14}" width="30" height="16" rx="8" fill="#fff8"/>`).join('')}<rect x="42" y="105" width="206" height="125" rx="16" fill="#fff" stroke="#ebe4f5" stroke-width="3"/><text x="145" y="181" text-anchor="middle" font-family="O" font-weight="700" font-size="44" fill="#2a2140">Kreide</text></svg>
+<svg width="290" height="330" viewBox="0 0 290 330"><rect x="15" y="95" width="260" height="235" rx="24" fill="${c}"/><rect x="123" y="95" width="44" height="235" fill="${l}"/></svg>
+<svg id="d${i}" width="290" height="330" viewBox="0 0 290 330"><path d="M145 48C115-22 27-12 45 30 57 56 115 50 145 48ZM145 48C175-22 263-12 245 30 233 56 175 50 145 48Z" fill="none" stroke="${c}" stroke-width="20" stroke-linejoin="round"/><rect y="45" width="290" height="68" rx="20" fill="${c}"/><rect x="123" y="45" width="44" height="68" fill="${l}"/></svg><div class="n" id="n${i}">${i+1}×</div></div>`).join('');
+const txt=[[0,2.4,'Rate mal, was<br>hier drin ist.'],[2.4,3.9,'Kreide.'],[3.9,5.4,'Noch mal Kreide.'],[5.4,7.6,'Und&nbsp;…<br><span class="g">Kreide.</span>'],[7.8,9.9,'Nächstes Mal<br><span class="g">nicht.</span>'],[9.9,13,'Wir packen da<br>gerade <span class="g">was ein.</span>']];
+T.innerHTML=txt.map(x=>`<div class="h">${x[2]}</div>`).join('');const H=[...T.children];
+const cl=x=>Math.max(0,Math.min(1,x)),ea=x=>1-(1-cl(x))**3,io=x=>(x=cl(x),x*x*(3-2*x)),bk=x=>(x=cl(x),1+2.7*(x-1)**3+1.7*(x-1)**2),$=i=>document.getElementById(i);
+window.DUR=16.5;window.render=t=>{
+ txt.forEach(([a,b],i)=>{const f=i?cl((t-a)/.22):1;H[i].style.opacity=f*(1-cl((t-b+.12)/.12));H[i].style.transform=`translateY(${(1-(i?ea((t-a)/.35):1))*50}px)`;});
+ A.style.opacity=1-cl((t-7.4)/.25);
+ for(let i=0;i<3;i++){const o=t-(2.4+i*1.5),e=.45+.55*bk((t+.25-i*.14)/.5);
+  const wob=o<0&&o>-.5?Math.sin(t*45)*4:Math.sin(t*3+i)*1.2;
+  $('b'+i).style.transform=`scale(${e}) rotate(${o<0?wob:0}deg)`;
+  const q=ea(o/.5);$('d'+i).style.transform=`translate(${q*70}px,${-q*330}px) rotate(${q*38}deg)`;$('d'+i).style.opacity=1-cl((o-.25)/.3);
+  $('k'+i).style.transform=`translateY(${120-bk((o-.08)/.5)*160}px)`;$('k'+i).style.opacity=o>0?1:0;
+  $('n'+i).style.opacity=cl(o/.2);$('n'+i).style.transform=`scale(${bk(o/.4)})`}
+ P.style.opacity=cl((t-7.6)/.25)*(1-cl((t-12.9)/.25));const a=ea((t-10.3)/.8),sh=t>9.4?Math.sin(t*38)*Math.exp(-((t*1.25)%1)*4)*3:0;
+ big.style.transform=`translateY(${(1-bk((t-7.6)/.55))*500}px) rotate(${sh}deg)`;
+ lid.style.transform=`translateY(${-a*34-a*8*Math.sin(t*6)}px) rotate(${-a*4}deg)`;glow.style.opacity=a;glow.style.transform=`scale(${.7+.3*a+.04*Math.sin(t*5)})`;
+ end.style.opacity=cl((t-13)/.3);end.style.transform=`scale(${.9+.1*bk((t-13)/.5)})`;end.querySelector('.p').style.transform=`scale(${1+.025*Math.sin((t-13)*5)})`};render(0)
+</script>
