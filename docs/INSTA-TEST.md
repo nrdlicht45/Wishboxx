@@ -3,6 +3,9 @@
 Ziel jedes Reels: Eltern kommentieren **BOXX** und sagen als Testfamilie zu. Dafür braucht es keine Webseite, keinen
 Server und kein Geld. Die Fassung mit Warteliste für später steht in `docs/REEL-SKRIPTE.md` (Branch `claude/reels-und-flyer`).
 
+**Ohne selbst zu drehen:** Reel 1 gibt es als fertige Animation (`marketing/reels/reel1.mp4`, ohne Ton). Beim Hochladen in
+Instagram Musik wählen, die für geschäftliche Konten freigegeben ist. Neu bauen: `node marketing/reels/bauen.js reel1`.
+
 | Nr. | Thema | Werbespruch | Länge |
 |---|---|---|---|
 | 1 | Dreimal dasselbe Geschenk | Nie wieder doppelte Geschenke. | ca. 20 s |
@@ -198,4 +201,4 @@ Die Grenzen sind Bauchwerte, keine Statistik. Vor dem Start festlegen und dann n
 
 - Nur Profilname, Geburtstagsmonat und Zusage notieren. Nicht nach Kindernamen oder genauem Geburtsdatum fragen.
 - Die Liste löschen, sobald der Test vorbei ist, oder sofort, wenn jemand darum bittet.
-- Impressum im Profil klären, bevor das erste Reel online geht.
+- Impressum im Profil verlinken (Vorlage: `marketing/impressum/impressum-vorlage.html`; ausgefüllt nicht ins öffentliche Repo legen), bevor das erste Reel online geht.
