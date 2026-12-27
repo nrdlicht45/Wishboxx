@@ -4,6 +4,7 @@ import { reminderDue, daysUntil } from "@/lib/reminders";
 import { appUrl, dateDe } from "@/lib/format";
 import { pushToUser, hasPush } from "@/lib/push";
 import { ownerSummary } from "@/lib/summary";
+import { mailText, pushText } from "@/lib/summaryText";
 import { afterEventJob } from "@/lib/lifecycle";
 import { removeOrphanPhotos } from "@/lib/account";
 import { purgeUnconfirmed } from "@/lib/waitlist";
@@ -34,7 +35,7 @@ async function remindOwners(): Promise<number> {
     const summary = ownerSummary(l.id);
     const pushed = await pushToUser(l.user_id, {
       title: `${l.title} ist ${when}`,
-      body: `${summary}. Jetzt kurz prüfen?`,
+      body: pushText(summary),
       url: `/lists/${l.id}`,
       tag: `owner-${l.id}`,
     });
@@ -43,7 +44,7 @@ async function remindOwners(): Promise<number> {
       ok = await sendMail(
         l.email,
         `${l.title} ist ${when} – kurzer Stand`,
-        `Hallo!\n\n„${l.title}“ ist ${when} (${dateDe(l.event_date)}).\nStand: ${summary}.\n\nAlles im Blick: ${appUrl()}/lists/${l.id}\n\nDein Wishboxx-Team`,
+        `Hallo!\n\n„${l.title}“ ist ${when} (${dateDe(l.event_date)}).\n\n${mailText(summary)}\n\nAlles im Blick: ${appUrl()}/lists/${l.id}\n\nDein Wishboxx-Team`,
       );
     }
     if (ok) {

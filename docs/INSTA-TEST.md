@@ -27,7 +27,7 @@ funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll 
 > Was in der Nachricht steht? Kommentier **BOXX**, dann verraten wir es dir.
 
 **Antwort, wenn jemand nach der Nachricht aus Teaser 3 fragt:**
-> Eine Woche vor der Feier bekommst du einen kurzen Stand aufs Handy: wie viele zugesagt haben, wie viele noch fehlen und wie viele Wünsche schon vergeben sind.
+> Eine Woche vor der Feier bekommst du einen kurzen Stand aufs Handy: wer zugesagt hat, wer abgesagt hat, wer noch fehlt und welche Geschenke schon vergeben sind. Willst du dich überraschen lassen, bleiben die Geschenke geheim.
 
 Nicht versprechen, dass Wishboxx Chats mitliest: Gäste antworten über den Link, daraus entsteht der Überblick.
 

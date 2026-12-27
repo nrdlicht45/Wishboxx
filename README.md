@@ -42,7 +42,7 @@ Neue Wünsche kommen über **ein einziges Feld**: Link einfügen, Stichwort tipp
 - **Gästeliste:** Eingeladene eintragen (ein Name pro Zeile) → sehen, wer noch nicht geantwortet hat, Erinnerung per WhatsApp
 - **Push-Nachrichten für die Inhaberin** (installierte App, auf dem iPhone ab Home-Bildschirm): sofort bei neuen
   Reservierungen und Zusagen (Überraschungsmodus wird respektiert) und eine Erinnerung 14, 7 und 2 Tage vor dem Fest
-  mit dem Stand. Ohne Push-Abo kommt die Erinnerung per E-Mail. Die Push-Schlüssel erzeugt die App selbst.
+  mit dem Stand: Zusagen, Absagen, offene Antworten und gewählte Geschenke (Namen der Schenkenden nur bei „alles sehen“). Ohne Push-Abo kommt die Erinnerung per E-Mail. Die Push-Schlüssel erzeugt die App selbst.
 
 ## Nach dem Fest – automatisch aufgeräumt
 
