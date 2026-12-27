@@ -6,7 +6,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 ## Als Nächstes (du)
 
-- [ ] Instagram-Konto: Name `wishboxx.de` (`wishboxx` ist vergeben), sonst `hallo.wishboxx`; TikTok mit demselben Namen
+- [ ] TikTok-Konto `wishboxx.de` anlegen
 - [ ] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
 - [ ] Impressum ausfüllen und als kostenlose Seite verlinken (nicht ausgefüllt ins öffentliche Repo legen)
 - [ ] Teaser 1 posten
@@ -38,6 +38,7 @@ Freunde und Familie nicht mitzählen. Keine Namen von Familien hier eintragen, d
 
 ## Fertig
 
+- [x] Instagram-Konto `wishboxx.de` angelegt (27.12.2026)
 - [x] Domain bei netcup registriert (nur Domain, ohne Webspace)
 - [x] App: Boxx, Reservieren, Zusagen, KI-Ideen, Erinnerungen
 - [x] Warteliste mit Einladungen und Auswertung (noch nicht online)
