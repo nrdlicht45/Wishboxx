@@ -6,11 +6,21 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 ## Als Nächstes (du)
 
-- [ ] Instagram-Konto anlegen: `wishboxx` probieren, sonst `wishboxx.de`, dann `wishboxx.app`; TikTok mit demselben Namen
+- [ ] Instagram-Konto anlegen: `wishboxx`, sonst `wishboxx_app` (keine Webadresse als Name, solange keine Domain gekauft ist); TikTok mit demselben Namen
 - [ ] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
-- [ ] Impressum ausfüllen, online stellen und im Profil verlinken (nicht ausgefüllt ins öffentliche Repo legen)
-- [ ] wishboxx.de zuerst sichern, passt dann zum Kontonamen (am 27.12.2026 nicht vergeben)
+- [ ] Impressum ausfüllen und ohne eigene Domain verlinken (nicht ausgefüllt ins öffentliche Repo legen)
 - [ ] Teaser 1 posten
+
+## Plan: 4 Wochen ohne Domain
+
+| Tag | Was |
+|---|---|
+| 1 | Teaser 1 |
+| 5 | Teaser 2 |
+| 10 | Teaser 3 |
+| 15 | Auflösung |
+| 16–27 | Nachrichten beantworten, den stärksten Teaser noch einmal neu aufgreifen |
+| 28 | Zusagen zählen und entscheiden |
 
 ## Reels
 
@@ -38,6 +48,7 @@ Freunde und Familie nicht mitzählen. Keine Namen von Familien hier eintragen, d
 
 ## Später, ab 10 Zusagen
 
+- [ ] wishboxx.de kaufen (bewusst verschoben; Risiko: jemand anderes ist schneller)
 - [ ] Server in Deutschland und Brevo-Konto, jeweils mit Vertrag zur Auftragsverarbeitung
 - [ ] App installieren, Betreiberdaten eintragen, Push auf einem echten Handy testen
 - [ ] Anthropic-Schlüssel mit Kostenlimit
