@@ -6,12 +6,12 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 ## Als Nächstes (du)
 
-- [ ] Instagram-Konto anlegen: `wishboxx`, sonst `wishboxx_app` (keine Webadresse als Name, solange keine Domain gekauft ist); TikTok mit demselben Namen
+- [ ] Instagram-Konto: Name `wishboxx.de` (`wishboxx` ist vergeben), sonst `hallo.wishboxx`; TikTok mit demselben Namen
 - [ ] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
-- [ ] Impressum ausfüllen und ohne eigene Domain verlinken (nicht ausgefüllt ins öffentliche Repo legen)
+- [ ] Impressum ausfüllen und als kostenlose Seite verlinken (nicht ausgefüllt ins öffentliche Repo legen)
 - [ ] Teaser 1 posten
 
-## Plan: 4 Wochen ohne Domain
+## Plan: 4 Wochen ohne Server
 
 | Tag | Was |
 |---|---|
@@ -38,6 +38,7 @@ Freunde und Familie nicht mitzählen. Keine Namen von Familien hier eintragen, d
 
 ## Fertig
 
+- [x] Domain bei netcup registriert (nur Domain, ohne Webspace)
 - [x] App: Boxx, Reservieren, Zusagen, KI-Ideen, Erinnerungen
 - [x] Warteliste mit Einladungen und Auswertung (noch nicht online)
 - [x] Nachricht vor dem Fest mit Zusagen, Absagen, offenen Antworten und Geschenken
@@ -48,7 +49,7 @@ Freunde und Familie nicht mitzählen. Keine Namen von Familien hier eintragen, d
 
 ## Später, ab 10 Zusagen
 
-- [ ] wishboxx.de kaufen (bewusst verschoben; Risiko: jemand anderes ist schneller)
+- [ ] Domain auf den Server zeigen lassen
 - [ ] Server in Deutschland und Brevo-Konto, jeweils mit Vertrag zur Auftragsverarbeitung
 - [ ] App installieren, Betreiberdaten eintragen, Push auf einem echten Handy testen
 - [ ] Anthropic-Schlüssel mit Kostenlimit
