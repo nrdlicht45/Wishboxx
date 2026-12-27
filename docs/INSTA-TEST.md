@@ -8,14 +8,30 @@ Server und kein Geld. Die Fassung mit Warteliste für später steht in `docs/REE
 Verraten: das Problem und dass es um Kindergeburtstage geht. Noch nicht verraten: dass es eine App ist und wie sie
 funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll schadet: Eltern müssen sofort merken, dass sie gemeint sind.
 
-1. **Teaser:** `marketing/reels/teaser1.mp4` (fertig). Weitere Teaser nehmen je ein anderes Problem und enden gleich.
+1. **Drei Teaser** (fertig, `marketing/reels/`), alle vier bis fünf Tage einer:
+   - `teaser1.mp4`: dreimal dasselbe Geschenk
+   - `teaser2.mp4`: Wer kommt denn jetzt? Kein Überblick über die Gäste
+   - `teaser3.mp4`: Eine Woche vorher macht es „pling“. Der Text der Nachricht bleibt unscharf
 2. **Auflösung:** `marketing/reels/reel1.mp4` (fertig), etwa zwei Wochen später. Die Skripte unten sind die Auflösungs-Fassungen.
 
-**Beschreibung zum Teaser:**
+**Beschreibung Teaser 1:**
 > Einmal Kreide ist super. Dreimal ist … viel Kreide. 😅
 > Wir packen gerade etwas für Kindergeburtstage. Kommentier **BOXX**, dann erfährst du es zuerst.
 
-Beide Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche Konten freigegeben ist. Neu bauen: `node marketing/reels/bauen.js teaser1`.
+**Beschreibung Teaser 2:**
+> Ben kommt. Mia vielleicht. Und von Emil hast du nichts gehört. 🤷‍♀️
+> Wir packen gerade etwas, damit du vor der Feier den Überblick hast. Kommentier **BOXX**, dann erfährst du es zuerst.
+
+**Beschreibung Teaser 3:**
+> Noch eine Woche. Wer kommt, wer hat abgesagt, was wird geschenkt? 🎁
+> Was in der Nachricht steht? Kommentier **BOXX**, dann verraten wir es dir.
+
+**Antwort, wenn jemand nach der Nachricht aus Teaser 3 fragt:**
+> Eine Woche vor der Feier bekommst du einen kurzen Stand aufs Handy: wie viele zugesagt haben, wie viele noch fehlen und wie viele Wünsche schon vergeben sind.
+
+Nicht versprechen, dass Wishboxx Chats mitliest: Gäste antworten über den Link, daraus entsteht der Überblick.
+
+Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche Konten freigegeben ist. Neu bauen: `node marketing/reels/bauen.js teaser1`.
 
 | Nr. | Thema | Werbespruch | Länge |
 |---|---|---|---|
