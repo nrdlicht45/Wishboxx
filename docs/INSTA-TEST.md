@@ -205,15 +205,7 @@ Immer von Hand schicken und die Antwort abwarten, bevor die nächste kommt. **[K
 
 ## Auswerten
 
-Pro Reel mitschreiben, jeweils 7 Tage nach dem Posten:
-
-| Reel | Aufrufe | Kommentare BOXX | Monat genannt | Test zugesagt |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+Pro Video 7 Tage nach dem Posten die Zahlen in die Tabelle in `docs/STATUS.md` eintragen.
 
 **Es zählt die letzte Spalte**, beim Teaser erst recht: BOXX kommentieren viele aus Neugier. Erst die Zusage nach der Auflösung zeigt echtes Interesse. Freunde und Familie nicht mitzählen, jede Familie nur einmal.
 
