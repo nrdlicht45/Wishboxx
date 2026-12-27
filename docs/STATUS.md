@@ -6,7 +6,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 ## Als Nächstes (du)
 
-- [ ] Instagram-Konto `wishboxx.de` anlegen (`wishboxx` ist von wishboxx.ca belegt), sonst `wishboxx.app`; TikTok mit demselben Namen
+- [ ] Instagram-Konto anlegen: `wishboxx` probieren, sonst `wishboxx.de`, dann `wishboxx.app`; TikTok mit demselben Namen
 - [ ] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
 - [ ] Impressum ausfüllen, online stellen und im Profil verlinken (nicht ausgefüllt ins öffentliche Repo legen)
 - [ ] wishboxx.de zuerst sichern, passt dann zum Kontonamen (am 27.12.2026 nicht vergeben)
@@ -49,7 +49,10 @@ Freunde und Familie nicht mitzählen. Keine Namen von Familien hier eintragen, d
 ## Offene Fragen
 
 - Heißt der Hinweis auf Läden „Die Boxx steht auch bei …“ oder „Gibt es auch bei …“?
-- Was bietet wishboxx.ca (Kanada) an? Wunschlisten, eine App oder Versand nach Deutschland wären ein Problem für den Namen.
+
+## Entschieden
+
+- Name bleibt Wishboxx. Das kanadische Profil `wish.boxx` (wishboxx.ca) verkauft handgemachte Decken und Kerzen, keine Wunschlisten und keine App (geprüft am Instagram-Profil, 27.12.2026).
 
 ## Wo steht was
 
