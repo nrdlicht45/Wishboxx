@@ -8,7 +8,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 - [ ] TikTok-Konto `wishboxx.de` anlegen
 - [ ] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
-- [ ] Impressum ausfüllen und als kostenlose Seite verlinken (nicht ausgefüllt ins öffentliche Repo legen)
+- [ ] Impressum im Profil verlinken (bewusst verschoben; Risiko: Abmahnung)
 - [ ] Teaser 1 posten
 
 ## Plan: 4 Wochen ohne Server
