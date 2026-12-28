@@ -26,6 +26,22 @@ funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll 
 > Ben kommt mit Mama. Mia mit Papa. Leo mit Oma. Und Emil ist leider krank. 🎂
 > Vor dem Kindergeburtstag alles auf einen Blick: Daran bauen wir gerade. Kommentiere **BOXX**, dann erfährst du es zuerst.
 
+### Pain-Reels (je 6 Sekunden, mit Ton)
+
+Jedes spricht genau einen Schmerz an. Verglichen werden Sehdauer und BOXX-Kommentare.
+
+**`pain-wunsch.mp4`** (Eltern: dauernd dieselbe Frage)
+> „Was wünscht er sich denn?“ Oma fragt. Opa fragt. Alle fragen. 😅
+> Wir bauen gerade etwas, damit ein Link reicht. Kommentiere **BOXX**, dann erfährst du es zuerst.
+
+**`pain-alles.mp4`** (Eltern: alles hängt an mir)
+> Einladungen, Zusagen, Geschenkideen, noch mal nachfragen … und alles in deinem Kopf. 😮‍💨
+> Wir bauen gerade etwas, damit alles an einem Ort steht. Kommentiere **BOXX**, dann erfährst du es zuerst.
+
+**`pain-schenken.mp4`** (Gäste: was und wie teuer?)
+> Samstag Geburtstag. Und keiner weiß, was das Kind mag. 🤷
+> Wir bauen gerade etwas, damit Schenken einfach wird. Kommentiere **BOXX**, dann erfährst du es zuerst.
+
 **Beschreibung Teaser 3:**
 > Noch eine Woche. Wer kommt, wer hat abgesagt, was wird geschenkt? 🎁
 > Was in der Nachricht steht? Kommentiere **BOXX**, dann verraten wir es dir.

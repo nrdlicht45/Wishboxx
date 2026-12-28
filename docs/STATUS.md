@@ -30,6 +30,9 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 | Teaser 1: alle schenken einen Dino | ✅ | 28.12.2026 | | | | |
 | Gäste-Reel: wer kommt mit wem (statt Teaser 2) | ✅ | | | | | |
 | Teaser 3: Es macht „pling“ | ✅ | | | | | |
+| Pain-Reel: Was wünscht er sich? | ✅ | | | | | |
+| Pain-Reel: Wer denkt an alles? | ✅ | | | | | |
+| Pain-Reel: Was schenken wir? | ✅ | | | | | |
 | Auflösung: Reel 1 | ✅ | | | | | |
 | **Summe** | | | | | | **0 von 10** |
 
