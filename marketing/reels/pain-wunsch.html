@@ -2,7 +2,7 @@
 <script>
 window.C={kick:'🎂 Kindergeburtstag',schritt:90,zeit:[-1,-1,.25,.5,.75,1,1.25,1.5,1.8],
 txt:[[0,2.9,'Frage Nr. <span id="nr">2</span><br><span class="g">zum Geschenk.</span>'],[2.9,9,'Ein Link.<br><span class="g">Alle Wünsche.</span>']],
-m:[['','Oma: Was wünscht er sich denn?',60,-1],['','Ida: Was wünscht sich Ben?',430,.8],['','Mias Mama: Geschenkidee?',80,-.8],['','Opa: Was braucht der Junge?',400,1],['','Tante: Was soll ich schenken?',60,-.9],['','Leos Papa: Was mag Ben?',460,.8],['','Womit spielt er gerade?',90,-1],['','Oma: Welche Größe hat er?',430,.9],['','Oma: Hallo?? 😅',130,-1.6]],
+m:[['','Oma: Was wünscht er sich denn?',60,-1],['','Ida: Was wünscht sich Ben?',370,.8],['','Mias Mama: Geschenkidee?',80,-.8],['','Opa: Was braucht der Junge?',330,1],['','Tante: Was soll ich schenken?',60,-.9],['','Leos Papa: Was mag Ben?',400,.8],['','Womit spielt er gerade?',90,-1],['','Oma: Welche Größe hat er?',370,.9],['','Oma: Hallo?? 😅',130,-1.6]],
 panel:'<img id="liste" src="bilder/boxx-wuensche.png">',
 tick(t,p){$('nr').textContent=C.zeit.filter(a=>a<=t).length;$('liste').style.top=20-1010*io((p-.6)/1.9)+'px'}};
 </script>
