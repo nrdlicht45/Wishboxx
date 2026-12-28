@@ -7,9 +7,10 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 ## Als Nächstes (du)
 
 - [ ] TikTok-Konto `wishboxx.de` anlegen
-- [ ] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
+- [x] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
 - [ ] Impressum im Profil verlinken (bewusst verschoben; Risiko: Abmahnung)
-- [ ] Teaser 1 posten
+- [x] Teaser 1 posten
+- [ ] Teaser 2 am 2.1., Teaser 3 am 7.1., Auflösung am 12.1. (jeweils 20 Uhr)
 
 ## Plan: 4 Wochen ohne Server
 
@@ -26,7 +27,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 
 | Video | Fertig | Gepostet am | Aufrufe (7 Tage) | BOXX | Monat genannt | Test zugesagt |
 |---|---|---|---|---|---|---|
-| Teaser 1: alle schenken einen Dino | ✅ | | | | | |
+| Teaser 1: alle schenken einen Dino | ✅ | 28.12.2026 | | | | |
 | Teaser 2: Wer kommt? | ✅ | | | | | |
 | Teaser 3: Es macht „pling“ | ✅ | | | | | |
 | Auflösung: Reel 1 | ✅ | | | | | |
