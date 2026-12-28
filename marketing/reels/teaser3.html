@@ -24,19 +24,19 @@
 <div style="position:absolute;left:80px;right:80px;top:700px;font:700 72px/1.25 C"><span class="g" style="font-size:96px">Wishboxx</span><br>Bald wird ausgepackt.</div>
 <div style="position:absolute;left:0;right:0;top:985px;font:500 52px O;color:#6b6282">Für alle, die Kindergeburtstag feiern.</div>
 <div class="p">Kommentiere BOXX<div style="font:500 46px/1.3 O;margin-top:8px">und erfahre, was drinsteht</div></div></div>
+<div id="pill" style="position:absolute;left:50%;top:1430px;padding:24px 50px;border-radius:60px;color:#5b3fb8;background:#fff;font:700 50px/1.2 O;white-space:nowrap;box-shadow:0 16px 40px #7850aa66;opacity:0">Kommentiere BOXX 🎁</div>
 <div id="T"></div>
 <script>
-const txt=[[0,2.3,'Noch eine Woche<br>bis zur <span class="g">Feier.</span>'],[2.3,7.2,'Und du<br><span class="g">fragst dich:</span>'],[7.4,10,'Dann macht es<br><span class="g">pling.</span>'],[10,13,'Was da wohl<br><span class="g">drinsteht?</span>']];
+const txt=[[0,1.7,'Noch 7 Tage.<br><span class="g">Pling!</span>'],[1.7,2.8,'Wer kommt?'],[2.8,3.9,'Wer hat<br><span class="g">abgesagt?</span>'],[3.9,5.6,'Was steht da<br><span class="g">drin?!</span>']];
 T.innerHTML=txt.map(x=>`<div class="h">${x[2]}</div>`).join('');const H=[...T.children];
 const cl=x=>Math.max(0,Math.min(1,x)),ea=x=>1-(1-cl(x))**3,io=x=>(x=cl(x),x*x*(3-2*x)),bk=x=>(x=cl(x),1+2.7*(x-1)**3+1.7*(x-1)**2),$=i=>document.getElementById(i);
-window.DUR=16.5;window.render=t=>{
+window.DUR=9;window.render=t=>{
  txt.forEach(([a,b],i)=>{const f=i?cl((t-a)/.22):1;H[i].style.opacity=f*(1-cl((t-b+.12)/.12));H[i].style.transform=`translateY(${(1-(i?ea((t-a)/.35):1))*50}px)`;});
- A.style.opacity=1-cl((t-7.1)/.25);cal.style.transform=`scale(${.6+.4*bk((t+.3)/.5)}) rotate(${Math.sin(t*3)*1.5}deg)`;cal.style.opacity=1-cl((t-2.2)/.2);
- document.querySelectorAll('.q').forEach((e,i)=>{const o=t-2.6-i*1.3;e.style.opacity=cl(o/.2);e.style.transform=`translateX(${(1-bk(o/.45))*300}px)`});
- W.style.opacity=cl((t-7.3)/.25)*(1-cl((t-12.9)/.25));const pp=t-8.2,wb=pp>0?Math.sin(t*50)*7*Math.exp(-pp*5):0,w2=t>10.3?Math.sin(t*38)*Math.exp(-((t*1.1)%1)*5)*1.6:0;
- dev.style.transform=`translate(${wb}px,${(1-ea((t-7.3)/.5))*500}px)`;push.style.opacity=cl(pp/.15);push.style.transform=`translateY(${(1-bk(pp/.5))*-260}px) rotate(${w2}deg)`;
+ A.style.opacity=0;W.style.opacity=1-cl((t-5.45)/.2);const pp=t-.1,wb=pp>0?Math.sin(t*50)*14*Math.exp(-pp*4):0,w2=t>1.2?Math.sin(t*38)*Math.exp(-((t*1.1)%1)*5)*2.2:0;
+ dev.style.transform=`translate(${wb}px,0) rotate(${wb*.12}deg)`;push.style.opacity=cl((pp+.1)/.08);push.style.transform=`translateY(${(1-bk((pp+.1)/.35))*-300}px) rotate(${w2}deg) scale(${1+.09*io((t-3.9)/.5)})`;$('blur').style.filter=`blur(${13-3*Math.sin(Math.PI*cl((t-3.9)/1.5))}px)`;
  P.style.opacity=0;const a=ea((t-10.3)/.8),sh=t>9.4?Math.sin(t*38)*Math.exp(-((t*1.25)%1)*4)*3:0;
  big.style.transform=`translateY(${(1-bk((t-7.6)/.55))*500}px) rotate(${sh}deg)`;
  lid.style.transform=`translateY(${-a*34-a*8*Math.sin(t*6)}px) rotate(${-a*4}deg)`;glow.style.opacity=a;glow.style.transform=`scale(${.7+.3*a+.04*Math.sin(t*5)})`;
- end.style.opacity=cl((t-13)/.3);end.style.transform=`scale(${.9+.1*bk((t-13)/.5)})`;end.querySelector('.p').style.transform=`scale(${1+.025*Math.sin((t-13)*5)})`};render(0)
+ pill.style.opacity=cl((t-.7)/.2)*(1-cl((t-5.449999999999999)/.15));pill.style.transform=`translateX(-50%) scale(${bk((t-.7)/.4)*(1+.03*Math.sin(t*7))})`;
+ end.style.opacity=cl((t-5.6)/.3);end.style.transform=`scale(${.9+.1*bk((t-5.6)/.5)})`;end.querySelector('.p').style.transform=`scale(${1+.025*Math.sin((t-5.6)*5)})`};render(0)
 </script>

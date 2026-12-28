@@ -31,6 +31,8 @@ funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll 
 
 Nicht versprechen, dass Wishboxx Chats mitliest: Gäste antworten über den Link, daraus entsteht der Überblick.
 
+**Gelernt aus Teaser 1** (12 Stunden, 25 Aufrufe, im Schnitt 3 Sekunden gesehen): Höhepunkt in die erste Sekunde, höchstens 9 Sekunden, „Kommentiere BOXX“ ab der ersten Sekunde. Teaser 2 und 3 sind so umgebaut.
+
 Alle Videos sind ohne Ton. Beim Hochladen Musik wählen, die für geschäftliche Konten freigegeben ist. Neu bauen: `node marketing/reels/bauen.js teaser1`.
 
 | Nr. | Thema | Werbespruch | Länge |
