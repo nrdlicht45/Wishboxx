@@ -299,7 +299,7 @@ export default async function ListPage({
           <h2 id="gaeste-h" className="flex items-center gap-3 text-lg"><IconBubble name="users" /> Gäste & Zusagen</h2>
           <div className="flex flex-wrap gap-1.5">
             <span className="chip chip-ok">{rsvpYes.length} kommen{kidsTotal ? ` · ${kidsTotal} ${kidsTotal === 1 ? "Kind" : "Kinder"}` : ""}</span>
-            {rsvpNo.length > 0 && <span className="chip">{rsvpNo.length} Absagen</span>}
+            {rsvpNo.length > 0 && <span className="chip">{rsvpNo.length} {rsvpNo.length === 1 ? "Absage" : "Absagen"}</span>}
             {openInvitees.length > 0 && <span className="chip chip-pink">{openInvitees.length} ohne Rückmeldung</span>}
             {showStatus && otherGifts > 0 && <span className="chip">{otherGifts} schenken etwas anderes</span>}
           </div>

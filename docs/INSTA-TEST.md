@@ -22,6 +22,10 @@ funktioniert. Wer BOXX kommentiert, erfährt es per Nachricht. Zu geheimnisvoll 
 > Ben kommt. Mia vielleicht. Und von Emil hast du nichts gehört. 🤷‍♀️
 > Wir packen gerade etwas, damit du vor der Feier den Überblick hast. Kommentiere **BOXX**, dann erfährst du es zuerst.
 
+**Beschreibung Gäste-Reel** (`gaeste.mp4`, 6 Sekunden, zeigt die echte Ansicht aus der App, mit Ton; ersetzt Teaser 2):
+> Ben kommt mit Mama. Mia mit Papa. Leo mit Oma. Und Emil ist leider krank. 🎂
+> Vor dem Kindergeburtstag alles auf einen Blick: Daran bauen wir gerade. Kommentiere **BOXX**, dann erfährst du es zuerst.
+
 **Beschreibung Teaser 3:**
 > Noch eine Woche. Wer kommt, wer hat abgesagt, was wird geschenkt? 🎁
 > Was in der Nachricht steht? Kommentiere **BOXX**, dann verraten wir es dir.

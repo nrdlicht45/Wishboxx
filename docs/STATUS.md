@@ -10,7 +10,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 - [x] Profilbild, Anzeigename und Teaser-Profiltext einsetzen
 - [ ] Impressum im Profil verlinken (bewusst verschoben; Risiko: Abmahnung)
 - [x] Teaser 1 posten
-- [ ] Teaser 2 am 2.1., Teaser 3 am 7.1., Auflösung am 12.1. (jeweils 20 Uhr)
+- [ ] Gäste-Reel am 2.1., Teaser 3 am 7.1., Auflösung am 12.1. (jeweils 20 Uhr)
 
 ## Plan: 4 Wochen ohne Server
 
@@ -28,7 +28,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 | Video | Fertig | Gepostet am | Aufrufe (7 Tage) | BOXX | Monat genannt | Test zugesagt |
 |---|---|---|---|---|---|---|
 | Teaser 1: alle schenken einen Dino | ✅ | 28.12.2026 | | | | |
-| Teaser 2: Wer kommt? | ✅ | | | | | |
+| Gäste-Reel: wer kommt mit wem (statt Teaser 2) | ✅ | | | | | |
 | Teaser 3: Es macht „pling“ | ✅ | | | | | |
 | Auflösung: Reel 1 | ✅ | | | | | |
 | **Summe** | | | | | | **0 von 10** |
