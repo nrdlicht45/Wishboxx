@@ -59,6 +59,22 @@ h1{left:20px;right:20px;top:225px;text-align:center;font:700 92px/1.16 L;letter-
 #pill{position:absolute;z-index:30;left:220px;width:640px;top:1360px;padding:28px 0;border-radius:60px;text-align:center;color:#fff;background:linear-gradient(150deg,#3767d6,#7a45d0 55%,#c8378a);font:700 58px/1.2 O;box-shadow:0 16px 40px #7850aa66}
 #ende{color:#2a2140;background:linear-gradient(160deg,#fde7f4,#f1ebff 45%,#ddf2ff)}#ende .u{font:600 54px/1.2 O;color:#2a2140}
 .zt{width:310px;height:250px;left:385px;border-radius:48px;background:#fff;color:#2a2140;font:700 46px/1 O;padding-top:42px;box-shadow:0 18px 44px #7850aa44}.zt i{width:84px;height:84px;border-radius:50%;margin:20px auto 0;background:#e2f6ee;color:#11785a;font:700 52px/84px O}
+
+/* Mittelweg in drei Varianten, Aufruf z.B. vorrat#bingo~b (ohne Zusatz: bisheriges Aussehen) */
+.stil{--bg:#fbf6ee;--t:#2b2038;--v:#6b3fd4;--m:#6b3fd4;--k:#fff}
+body.stil,.stil #ende{background:var(--bg);color:var(--t)}.stil .g,.stil h1 small,.stil #ende .u,.stil #cta{background:none;color:var(--t)}.stil .g,.stil h1 small{color:var(--v)}
+.stil .bk>div,.stil .zt{box-shadow:none;background:var(--k);color:var(--t)}.stil #pill{background:var(--v);box-shadow:none}
+.stil .bk svg path{stroke:var(--m);stroke-width:4.5}.stil #b>svg path{stroke:var(--m);stroke-opacity:.35;stroke-width:24}.stil .zt i{background:none;color:var(--v)}
+/* a: ruhig, viel Luft, eine Farbe */
+.a .bk>div,.a .zt{border:3px solid #e6dccb}
+/* b: einfarbige bunte Kacheln */
+.b{--bg:#fffaf1;--m:#2b2038}.b h1{font:800 88px/1.1 O;letter-spacing:-2px}.b #cta b{font:700 62px/1.15 O}
+.b .bk>div{border-radius:36px}.b .bk>div:nth-child(5n+1){background:#ffd9c2}.b .bk>div:nth-child(5n+2){background:#d5ecd9}.b .bk>div:nth-child(5n+3){background:#ffe79a}.b .bk>div:nth-child(5n+4){background:#e1d6fb}.b .bk>div:nth-child(5n){background:#cfe6f5}
+.b .zt:nth-of-type(3){background:#ffd9c2}.b .zt:nth-of-type(4){background:#ffe79a}.b .zt:nth-of-type(5){background:#d5ecd9}.b .zt i{color:#2b2038}
+/* c: kräftiger Farbblock, klare Linien */
+.c3{--bg:#fff;--v:#43215f;--m:#ff6b4a;--t:#2b1a3a}.c3:before{content:'';position:absolute;left:0;right:0;top:0;height:425px;background:#43215f}.c3 h1{font:800 86px/1.1 T;letter-spacing:-3px;color:#fff}.c3 h1 .g{color:#ffb9a6}.c3 h1 small{color:#ffb9a6}
+.c3 .bk{top:500px;gap:0;border:4px solid #43215f;border-radius:30px;overflow:hidden}.c3 .bk>div{border:2px solid #43215f;border-radius:0;height:255px}.c3 #cta b{font:800 64px/1.1 T}.c3 #pill{border-radius:24px;background:#ff6b4a;color:#2b1a3a}
+.c3 #ende .n,.c3 #ende .n .g{color:#fff}.c3 #ende .u{color:#fff}.c3 #ende{background:linear-gradient(#43215f 590px,#fff 590px)}.c3 .zt{border:4px solid #43215f;border-radius:26px}
 </style><body><div id="R"></div>
 <script>
 // Ein Reel: node bauen.js vorrat#bingo vorrat   |   Attribute: data-t Start, data-x Bewegung, data-d Dauer, data-weg Ende, data-s Ton
@@ -95,7 +111,7 @@ const V={
 'nachts':{bg:'#14161f',dur:7.6,cta:['Muss ja nicht alles im Kopf bleiben.','Kommentiere BOXX'],html:`<div><div class="abs" style="left:80px;top:250px;font:800 210px/1 O;letter-spacing:-8px" id="uhr">23:47</div><div class="abs" style="left:86px;top:470px;font:600 42px/1 O;color:#7a45d0">Kindergeburtstag in 3 Tagen</div>${[['Hat Emil eigentlich zugesagt?',.3],['Und bringt Zoe ihren Bruder mit?',1.2],['Haben jetzt zwei das Puzzle?',2.1],['Ich hab Opa nie geantwortet.',3],['KERZEN.',4.2]].map(([x,t],i)=>`<div class="abs" style="left:80px;right:60px;top:${620+i*122}px;font:${i==4?'800 120px':'600 62px'}/1.1 O;${i==4?'color:#d6408f':''}" ${A(t,'tipp',i==4?'stempel':'',i==4?.05:.45)}>${x}</div>`).join('')}</div>`,tick(t){document.getElementById('uhr').textContent=t<1.2?'23:47':t<2.1?'00:12':t<3?'00:58':t<4.2?'01:36':'02:14'}},
 'bingo':{bg:'#3767d6',dur:8,cta:['Was fehlt auf der Karte?','Schreib’s in die Kommentare'],html:`<h1 style="font-size:84px;white-space:nowrap"><small>Für alle, die gerade planen</small>Kindergeburtstag-<span class="g">Bingo</span></h1><div class="bk">${[['„Wann ging’s noch mal los?“',1.2],['3-mal das gleiche Geschenk',0],['Zusage um 22:51 Uhr',.5],['„Darf die Schwester mit?“',0],['Kuchen zu klein',1.9],['„Was wünscht er sich?“',2.6],['Gelesen. Keine Antwort.',3.3],['Jemand hat Läuse',0],['Abholen: 45 Min. zu spät',0]].map(([x,t])=>`<div>${x}${t?kringel(t):''}</div>`).join('')}</div><svg class="abs" style="left:70px;top:460px;overflow:visible" width="940" height="790" ${A(4.3,'zieh','stempel',.4)}><path pathLength="1" d="M90 720 L860 60" stroke="#a86bff" stroke-opacity=".75" stroke-width="26" stroke-linecap="round" fill="none"/></svg>`}};
 
-const id=location.hash.slice(1)||'bingo',r=V[id];window.ALLE=Object.keys(V);
+const [id0,stil]=location.hash.slice(1).split('~'),id=id0||'bingo',r=V[id];window.ALLE=Object.keys(V);if(stil)document.body.className='stil '+(stil==='c'?'c3':stil);
 const CT=r.dur-2.3;
 document.getElementById('R').innerHTML=`<div id="b" class="${r.html.startsWith('<div class="kopf')?'c':''}">${r.html}</div><div id="pill">Kommentiere BOXX</div>`+`<div id="cta" style="z-index:9"><b>${r.cta[0]}</b></div>
 <div id="ende"><div class="n"><span class="g">W</span>ishboxx</div><div class="u">Der ganze Kindergeburtstag<br>in einer Boxx.</div>
