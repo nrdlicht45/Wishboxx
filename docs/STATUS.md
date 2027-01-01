@@ -34,6 +34,7 @@ Stand: 27. Dezember 2026. Diese Datei zeigt, wo wir stehen. Einzelheiten stehen 
 | Pain-Reel: Wer denkt an alles? | ✅ | | | | | |
 | Pain-Reel: Was schenken wir? | ✅ | | | | | |
 | Auflösung: Reel 1 | ✅ | | | | | |
+| Vorrat: 20 weitere Reels, siehe `REEL-VORRAT.md` | ✅ | | | | | |
 | **Summe** | | | | | | **0 von 10** |
 
 Freunde und Familie nicht mitzählen. Keine Namen von Familien hier eintragen, das Repo ist öffentlich.
