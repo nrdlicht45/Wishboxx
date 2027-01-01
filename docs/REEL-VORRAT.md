@@ -1,6 +1,6 @@
 # Reel-Vorrat: 20 Stück
 
-Alle mit demselben Ende: Die Wishboxx geht auf, „Kommentiere BOXX“.
+Alle mit demselben Ende: Die geschlossene Wishboxx wackelt (Teaser), „Kommentiere BOXX“. Aussehen: Entwurf B, bunte Kacheln.
 
 Alle 8 bis 10 Sekunden, mit selbst erzeugten Geräuschen, ohne fremdes Material. Videos: `marketing/reels/vorrat/`. Neu bauen: `node marketing/reels/bauen.js vorrat#bingo marketing/reels/vorrat`.
 
