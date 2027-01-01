@@ -3,7 +3,7 @@
 Alle 7 bis 8 Sekunden, mit selbst erzeugten Geräuschen, ohne fremdes Material. Videos: `marketing/reels/vorrat/`. Neu bauen: `node marketing/reels/bauen.js vorrat#bingo marketing/reels/vorrat`.
 
 Die Nummern sind die empfohlene Reihenfolge: gleiche Machart nie direkt hintereinander.
-Titelbild: jeweils etwa bei Sekunde 5, kurz bevor der schwarze Streifen kommt.
+Titelbild: jeweils etwa bei Sekunde 4,5, kurz bevor der schwarze Streifen kommt.
 Namen und Chats sind ausgedacht, die Statistiken sind als „gefühlt“ gekennzeichnet.
 
 ## 1. Kindergeburtstag-Bingo
